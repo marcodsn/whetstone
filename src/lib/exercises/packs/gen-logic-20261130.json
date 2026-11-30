@@ -1,0 +1,127 @@
+{
+	"pack": "gen-logic-20261130",
+	"exercises": [
+		{
+			"id": "gen-logic-149",
+			"domain": "logic",
+			"type": "input",
+			"difficulty": 2,
+			"prompt": "A certain month has five Fridays, five Saturdays and five Sundays. What day of the week is the 1st of that month?",
+			"answer": "Friday",
+			"accepted": [
+				"friday",
+				"FRIDAY",
+				"Fri",
+				"fri"
+			],
+			"explanation": "Four weeks is 28 days, so only the days left over after day 28 occur five times. For three weekdays to occur five times the month needs 31 days. The extra days are the 29th, 30th and 31st, which fall on the same weekdays as the 1st, 2nd and 3rd. Those are Friday, Saturday and Sunday, so the 1st is a Friday.",
+			"tags": [
+				"generated",
+				"deduction",
+				"calendar"
+			]
+		},
+		{
+			"id": "gen-logic-150",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "A town fitted brighter streetlights along Main Street in January. Over the next six months, reported thefts on Main Street fell by 30%. The mayor concludes that the new lights caused the drop. Which fact, if true, most WEAKENS this conclusion?",
+			"choices": [
+				"The new lights are cheaper to run than the old ones",
+				"Residents say Main Street feels safer at night",
+				"Reported thefts fell by about 30% across the whole town in the same period, including streets that got no new lights",
+				"Thefts on Main Street had been rising for two years before January"
+			],
+			"answer": "Reported thefts fell by about 30% across the whole town in the same period, including streets that got no new lights",
+			"explanation": "If streets without new lights saw the same drop, something town-wide explains it, and the lights add nothing. That missing comparison group is what the mayor's argument skips. A prior rising trend actually strengthens the case, and running costs and residents' feelings don't bear on causation.",
+			"tags": [
+				"generated",
+				"informal-logic",
+				"critical-reasoning",
+				"causation"
+			]
+		},
+		{
+			"id": "gen-logic-151",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "\"Crash reports from our app fell by 80% after the latest update, so the update made the app far more stable.\" This argument depends on which unstated assumption?",
+			"choices": [
+				"The update was released to all users at the same time",
+				"The update didn't change how often crashes get reported",
+				"Users care more about stability than about new features",
+				"Crash reports are the only metric the team tracks"
+			],
+			"answer": "The update didn't change how often crashes get reported",
+			"explanation": "The evidence is about reports, and the conclusion is about crashes. That only works if the reporting rate stayed the same. If the update broke the crash reporter, or crashed before it could send anything, reports would fall while stability got worse.",
+			"tags": [
+				"generated",
+				"informal-logic",
+				"critical-reasoning",
+				"assumption"
+			]
+		},
+		{
+			"id": "gen-logic-152",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "Compare these two statements about a school. A: \"Every student admires some teacher.\" B: \"There is a teacher whom every student admires.\" Which relationship holds?",
+			"choices": [
+				"A implies B, but B does not imply A",
+				"B implies A, but A does not imply B",
+				"They are logically equivalent",
+				"Neither implies the other"
+			],
+			"answer": "B implies A, but A does not imply B",
+			"explanation": "If one teacher is admired by everyone (B), then every student admires some teacher, namely that one (A). But A allows each student to admire a different teacher, with no teacher admired by all. Swapping 'every' and 'some' changes the meaning: $\\exists t\\,\\forall s$ implies $\\forall s\\,\\exists t$, but not the other way round.",
+			"tags": [
+				"generated",
+				"quantifiers",
+				"formal-logic",
+				"deduction"
+			]
+		},
+		{
+			"id": "gen-logic-153",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "Claim: \"If $n$ is prime, then $2^n - 1$ is prime.\" Which value of $n$ is a counterexample to this claim?",
+			"choices": [
+				"$n = 4$",
+				"$n = 7$",
+				"$n = 9$",
+				"$n = 11$"
+			],
+			"answer": "$n = 11$",
+			"explanation": "A counterexample to 'if P then Q' needs P true and Q false. For $n = 11$, which is prime, $2^{11} - 1 = 2047 = 23 \\times 89$, which is not. $n = 4$ and $n = 9$ give composite results ($15$, $511$), but since 4 and 9 aren't prime they don't test the claim. $2^7 - 1 = 127$ is prime.",
+			"tags": [
+				"generated",
+				"counterexample",
+				"conditionals",
+				"number-theory"
+			]
+		},
+		{
+			"id": "gen-logic-154",
+			"domain": "logic",
+			"type": "input",
+			"difficulty": 4,
+			"prompt": "Fill this 4×4 grid so that every row and every column contains each of the digits 1, 2, 3, 4 exactly once. Blank cells are unknown. $$\\begin{array}{|c|c|c|c|}\\hline 1 & \\phantom{0} & \\phantom{0} & \\phantom{0} \\\\ \\hline \\phantom{0} & 4 & 1 & \\phantom{0} \\\\ \\hline \\phantom{0} & 1 & \\phantom{0} & 3 \\\\ \\hline \\phantom{0} & \\phantom{0} & 2 & \\phantom{0} \\\\ \\hline \\end{array}$$ What digit goes in the bottom-left corner?",
+			"answer": "4",
+			"accepted": [
+				"four"
+			],
+			"explanation": "Row 3 is missing 2 and 4, and column 3 already has a 2, so row 3 reads 2, 1, 4, 3. Row 2 is missing 2 and 3, and column 1 now has a 1 and a 2, so row 2 starts with 3. Column 1 then holds 1, 3, 2, which leaves 4 for the bottom-left corner. (The whole grid has only one solution.)",
+			"tags": [
+				"generated",
+				"constraint-puzzle",
+				"deduction",
+				"latin-square"
+			]
+		}
+	]
+}

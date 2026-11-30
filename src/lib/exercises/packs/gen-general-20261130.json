@@ -1,0 +1,207 @@
+{
+	"pack": "gen-general-20261130",
+	"exercises": [
+		{
+			"id": "gen-general-218",
+			"domain": "general",
+			"type": "input",
+			"difficulty": 1,
+			"prompt": "A man walked for an hour through pouring rain with no umbrella, hat or hood. His clothes were soaked through, yet not a single hair on his head got wet. How?",
+			"answer": "He was bald",
+			"accepted": [
+				"bald",
+				"he was bald",
+				"He's bald",
+				"he is bald",
+				"Bald"
+			],
+			"explanation": "Not a single hair got wet because he had no hair. The puzzle makes you look for a clever way to keep hair dry, when the real point is that there was none.",
+			"tags": [
+				"generated",
+				"lateral",
+				"riddle",
+				"reading-trap"
+			]
+		},
+		{
+			"id": "gen-general-219",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 1,
+			"prompt": "How can you throw a ball as hard as you can and have it come straight back to you, without it bouncing off anything, being tied to anything, or anyone catching it?",
+			"choices": [
+				"Throw it with heavy backspin",
+				"Throw it into a strong headwind",
+				"Throw it straight up",
+				"It can't be done"
+			],
+			"answer": "Throw it straight up",
+			"explanation": "Gravity turns the ball around. We picture throwing forward, but nothing in the question says it has to be thrown horizontally.",
+			"tags": [
+				"generated",
+				"lateral",
+				"aha",
+				"physics"
+			]
+		},
+		{
+			"id": "gen-general-220",
+			"domain": "general",
+			"type": "self",
+			"difficulty": 2,
+			"prompt": "One evening a man switched off a light and went to bed. The next morning he learned that dozens of people had died because of it. He hadn't meant any harm and had touched no one. What happened? Think of an explanation, then reveal and compare.",
+			"answer": "He was a lighthouse keeper. With the lamp off, a ship ran onto the rocks in the night.",
+			"explanation": "'Switched off a light' sounds like an everyday bedroom lamp. The puzzle only works once you ask which light could matter to people far away.",
+			"tags": [
+				"generated",
+				"lateral",
+				"riddle"
+			]
+		},
+		{
+			"id": "gen-general-221",
+			"domain": "general",
+			"type": "input",
+			"difficulty": 2,
+			"prompt": "What word begins with IN, ends with AND, and has KST in the middle?",
+			"answer": "inkstand",
+			"accepted": [
+				"Inkstand",
+				"INKSTAND",
+				"ink stand",
+				"ink-stand"
+			],
+			"explanation": "Read it literally: IN + KST + AND = INKSTAND, a stand for ink and pens. The phrasing makes you hunt for a word that contains those parts somewhere, rather than just gluing them together.",
+			"tags": [
+				"generated",
+				"wordplay",
+				"riddle"
+			]
+		},
+		{
+			"id": "gen-general-222",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "The board game Chinese checkers was invented in which country?",
+			"choices": [
+				"China",
+				"Japan",
+				"Germany",
+				"United States"
+			],
+			"answer": "Germany",
+			"explanation": "It was invented in Germany in 1892 as 'Stern-Halma', a star-shaped version of the English game Halma. American sellers renamed it 'Chinese checkers' around 1930 because it sounded exotic. It has nothing to do with China and isn't a form of checkers either.",
+			"tags": [
+				"generated",
+				"naming-trap",
+				"trivia",
+				"history"
+			]
+		},
+		{
+			"id": "gen-general-223",
+			"domain": "general",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "Rearrange all the letters of DORMITORY to make a two-word phrase that describes one.",
+			"answer": "dirty room",
+			"accepted": [
+				"Dirty room",
+				"DIRTY ROOM",
+				"dirtyroom",
+				"Dirty Room"
+			],
+			"explanation": "D-O-R-M-I-T-O-R-Y and D-I-R-T-Y R-O-O-M use exactly the same nine letters, including both O's and both R's. It's one of the best-known 'apt' anagrams, where the rearranged words describe the original.",
+			"tags": [
+				"generated",
+				"wordplay",
+				"anagram"
+			]
+		},
+		{
+			"id": "gen-general-224",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "A couple has four children. Each child is independently equally likely to be a boy or a girl. Which is more likely?",
+			"choices": [
+				"Two boys and two girls",
+				"Three of one sex and one of the other",
+				"They are equally likely",
+				"All four the same sex"
+			],
+			"answer": "Three of one sex and one of the other",
+			"explanation": "Out of 16 equally likely birth orders, 6 give a 2–2 split ($\\binom{4}{2}$), but 8 give a 3–1 split (4 with three boys, 4 with three girls). So 3–1 has probability 1/2 against 3/8 for 2–2. 'Even' feels most typical, but there are two ways to be lopsided.",
+			"tags": [
+				"generated",
+				"probability-intuition",
+				"probability",
+				"aha"
+			]
+		},
+		{
+			"id": "gen-general-225",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "A hotel has infinitely many rooms, numbered 1, 2, 3, … and every room is occupied. One more guest arrives. Without evicting anyone or making anyone share, can the manager give the new guest a room?",
+			"choices": [
+				"No: every room is taken, so the hotel is full",
+				"Yes: move every guest from room $n$ to room $n+1$, which frees room 1",
+				"Only if a guest checks out first",
+				"Yes: put the new guest in room $\\infty$"
+			],
+			"answer": "Yes: move every guest from room $n$ to room $n+1$, which frees room 1",
+			"explanation": "This is Hilbert's Hotel. With infinitely many rooms, 'every room is full' doesn't mean 'no room for one more': shifting everyone up by one leaves no guest without a room and frees room 1. There is no room numbered $\\infty$.",
+			"tags": [
+				"generated",
+				"paradox",
+				"infinity",
+				"aha"
+			]
+		},
+		{
+			"id": "gen-general-226",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "Counting all of its overseas territories, which country spans the most time zones?",
+			"choices": [
+				"Russia",
+				"United States",
+				"China",
+				"France"
+			],
+			"answer": "France",
+			"explanation": "Russia has the largest single landmass, with 11 zones. France has territories in the Caribbean, the Indian Ocean and the Pacific (French Polynesia, New Caledonia, Réunion and others), which give it 12 zones, or 13 if you count its Antarctic claim.",
+			"tags": [
+				"generated",
+				"geography",
+				"trivia",
+				"trick"
+			]
+		},
+		{
+			"id": "gen-general-227",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 4,
+			"prompt": "You start with 100 coins and play a game many times. Each round a fair coin is flipped: heads, your wealth grows by 50%; tails, it shrinks by 40%. On average each round increases your wealth by 5%. What happens to a typical player's wealth after 1,000 rounds?",
+			"choices": [
+				"It almost certainly grows, because every round has a positive expected value",
+				"It almost certainly shrinks toward zero, even though the average across all players grows",
+				"It stays around 100, because wins and losses balance out",
+				"It grows for about half the players and shrinks for the other half"
+			],
+			"answer": "It almost certainly shrinks toward zero, even though the average across all players grows",
+			"explanation": "One win and one loss multiply your wealth by $1.5 \\times 0.6 = 0.9$, so a typical run, with roughly equal heads and tails, loses about 5% per round. The 5% average gain comes from a tiny number of extremely lucky players. Growth compounds multiplicatively, so what matters is the geometric mean, not the arithmetic mean.",
+			"tags": [
+				"generated",
+				"probability-intuition",
+				"expected-value",
+				"paradox"
+			]
+		}
+	]
+}

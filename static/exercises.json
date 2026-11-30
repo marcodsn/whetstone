@@ -3932,6 +3932,129 @@
 		]
 	},
 	{
+		"id": "gen-code-141",
+		"domain": "code",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "On a typical platform where `int` is 4 bytes, what does this C program print? (Give both numbers, separated by a space.)",
+		"code": {
+			"lang": "c",
+			"src": "#include <stdio.h>\n\nint main(void) {\n    char c = 'a';\n    printf(\"%zu %zu\\n\", sizeof(c), sizeof('a'));\n    return 0;\n}"
+		},
+		"answer": "1 4",
+		"accepted": [
+			"1, 4",
+			"1,4"
+		],
+		"explanation": "In C a character literal such as `'a'` has type `int`, not `char`, so `sizeof('a')` is `sizeof(int)`, which is 4. C++ changed this: there `'a'` is a `char`, and the same code prints `1 1`.",
+		"tags": [
+			"generated",
+			"predict-output",
+			"c",
+			"sizeof",
+			"types"
+		]
+	},
+	{
+		"id": "gen-code-142",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "`capitalize_words` is meant to capitalize the first letter of every word. For which of these inputs does it CRASH?",
+		"code": {
+			"lang": "python",
+			"src": "def capitalize_words(s):\n    return ' '.join(w[0].upper() + w[1:]\n                    for w in s.split(' '))"
+		},
+		"choices": [
+			"`\"hello world\"`",
+			"`\"a b c\"`",
+			"`\"hello  world\"` (two spaces)",
+			"`\"HELLO\"`"
+		],
+		"answer": "`\"hello  world\"` (two spaces)",
+		"explanation": "`s.split(' ')` with an explicit separator keeps empty strings between consecutive spaces: `['hello', '', 'world']`. Then `''[0]` raises `IndexError`. Single-letter words are fine, because `'a'[1:]` is just `''`. Plain `s.split()` (no argument) would skip the empty strings.",
+		"tags": [
+			"generated",
+			"find-the-input",
+			"python",
+			"strings",
+			"edge-case"
+		]
+	},
+	{
+		"id": "gen-code-143",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "Assume `x` is a declared variable. Three of these conditions behave exactly like `x === null || x === undefined` for every possible value of `x`. Which one does NOT?",
+		"choices": [
+			"`x == null`",
+			"`x == undefined`",
+			"`x === null || typeof x === \"undefined\"`",
+			"`!x`"
+		],
+		"answer": "`!x`",
+		"explanation": "Loose `==` treats `null` and `undefined` as equal to each other and to nothing else, so `x == null` and `x == undefined` match exactly those two values. `!x` is also true for every other falsy value: `0`, `''`, `false` and `NaN`. Using it here would wrongly treat a count of 0 as 'missing'.",
+		"tags": [
+			"generated",
+			"equivalence",
+			"javascript",
+			"coercion",
+			"truthiness"
+		]
+	},
+	{
+		"id": "gen-code-144",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 4,
+		"prompt": "For a non-negative integer `n`, what does `f(n)` compute?",
+		"code": {
+			"lang": "python",
+			"src": "def f(n):\n    count = 0\n    while n:\n        n //= 5\n        count += n\n    return count"
+		},
+		"choices": [
+			"The number of multiples of 5 from 1 to `n`",
+			"The number of trailing zeros in $n!$",
+			"The number of digits of `n` written in base 5",
+			"$\\lfloor \\log_5 n \\rfloor$"
+		],
+		"answer": "The number of trailing zeros in $n!$",
+		"explanation": "It adds $\\lfloor n/5 \\rfloor + \\lfloor n/25 \\rfloor + \\lfloor n/125 \\rfloor + \\dots$. That counts the factors of 5 in $n!$, and each one pairs with a factor of 2 to make a trailing zero. For example, `f(25)` = 5 + 1 = 6, and $25!$ ends in six zeros. 'Multiples of 5' is only the first term.",
+		"tags": [
+			"generated",
+			"mystery-function",
+			"python",
+			"number-theory",
+			"algorithms"
+		]
+	},
+	{
+		"id": "gen-code-145",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "This code is meant to print `bad value` when `risky()` raises a `ValueError`, and `generic` for any other error. What actually happens when `risky()` raises a `ValueError`?",
+		"code": {
+			"lang": "python",
+			"src": "try:\n    risky()\nexcept Exception:\n    print(\"generic\")\nexcept ValueError:\n    print(\"bad value\")"
+		},
+		"choices": [
+			"It prints `bad value`, because Python picks the most specific matching `except` clause",
+			"It prints `generic`, because `except` clauses are tried top to bottom and `ValueError` is a subclass of `Exception`",
+			"It prints both lines, one from each matching clause",
+			"It is a `SyntaxError`, because a general `except` may not come before a specific one"
+		],
+		"answer": "It prints `generic`, because `except` clauses are tried top to bottom and `ValueError` is a subclass of `Exception`",
+		"explanation": "Python uses the first `except` clause that matches, not the most specific one. `except Exception` catches every `ValueError`, so the second clause can never run. Python doesn't warn about this. Put specific exceptions before general ones.",
+		"tags": [
+			"generated",
+			"spot-the-bug",
+			"python",
+			"exception-handling"
+		]
+	},
+	{
 		"domain": "general",
 		"type": "self",
 		"difficulty": 3,
@@ -8185,6 +8308,208 @@
 		]
 	},
 	{
+		"id": "gen-general-218",
+		"domain": "general",
+		"type": "input",
+		"difficulty": 1,
+		"prompt": "A man walked for an hour through pouring rain with no umbrella, hat or hood. His clothes were soaked through, yet not a single hair on his head got wet. How?",
+		"answer": "He was bald",
+		"accepted": [
+			"bald",
+			"he was bald",
+			"He's bald",
+			"he is bald",
+			"Bald"
+		],
+		"explanation": "Not a single hair got wet because he had no hair. The puzzle makes you look for a clever way to keep hair dry, when the real point is that there was none.",
+		"tags": [
+			"generated",
+			"lateral",
+			"riddle",
+			"reading-trap"
+		]
+	},
+	{
+		"id": "gen-general-219",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 1,
+		"prompt": "How can you throw a ball as hard as you can and have it come straight back to you, without it bouncing off anything, being tied to anything, or anyone catching it?",
+		"choices": [
+			"Throw it with heavy backspin",
+			"Throw it into a strong headwind",
+			"Throw it straight up",
+			"It can't be done"
+		],
+		"answer": "Throw it straight up",
+		"explanation": "Gravity turns the ball around. We picture throwing forward, but nothing in the question says it has to be thrown horizontally.",
+		"tags": [
+			"generated",
+			"lateral",
+			"aha",
+			"physics"
+		]
+	},
+	{
+		"id": "gen-general-220",
+		"domain": "general",
+		"type": "self",
+		"difficulty": 2,
+		"prompt": "One evening a man switched off a light and went to bed. The next morning he learned that dozens of people had died because of it. He hadn't meant any harm and had touched no one. What happened? Think of an explanation, then reveal and compare.",
+		"answer": "He was a lighthouse keeper. With the lamp off, a ship ran onto the rocks in the night.",
+		"explanation": "'Switched off a light' sounds like an everyday bedroom lamp. The puzzle only works once you ask which light could matter to people far away.",
+		"tags": [
+			"generated",
+			"lateral",
+			"riddle"
+		]
+	},
+	{
+		"id": "gen-general-221",
+		"domain": "general",
+		"type": "input",
+		"difficulty": 2,
+		"prompt": "What word begins with IN, ends with AND, and has KST in the middle?",
+		"answer": "inkstand",
+		"accepted": [
+			"Inkstand",
+			"INKSTAND",
+			"ink stand",
+			"ink-stand"
+		],
+		"explanation": "Read it literally: IN + KST + AND = INKSTAND, a stand for ink and pens. The phrasing makes you hunt for a word that contains those parts somewhere, rather than just gluing them together.",
+		"tags": [
+			"generated",
+			"wordplay",
+			"riddle"
+		]
+	},
+	{
+		"id": "gen-general-222",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "The board game Chinese checkers was invented in which country?",
+		"choices": [
+			"China",
+			"Japan",
+			"Germany",
+			"United States"
+		],
+		"answer": "Germany",
+		"explanation": "It was invented in Germany in 1892 as 'Stern-Halma', a star-shaped version of the English game Halma. American sellers renamed it 'Chinese checkers' around 1930 because it sounded exotic. It has nothing to do with China and isn't a form of checkers either.",
+		"tags": [
+			"generated",
+			"naming-trap",
+			"trivia",
+			"history"
+		]
+	},
+	{
+		"id": "gen-general-223",
+		"domain": "general",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "Rearrange all the letters of DORMITORY to make a two-word phrase that describes one.",
+		"answer": "dirty room",
+		"accepted": [
+			"Dirty room",
+			"DIRTY ROOM",
+			"dirtyroom",
+			"Dirty Room"
+		],
+		"explanation": "D-O-R-M-I-T-O-R-Y and D-I-R-T-Y R-O-O-M use exactly the same nine letters, including both O's and both R's. It's one of the best-known 'apt' anagrams, where the rearranged words describe the original.",
+		"tags": [
+			"generated",
+			"wordplay",
+			"anagram"
+		]
+	},
+	{
+		"id": "gen-general-224",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "A couple has four children. Each child is independently equally likely to be a boy or a girl. Which is more likely?",
+		"choices": [
+			"Two boys and two girls",
+			"Three of one sex and one of the other",
+			"They are equally likely",
+			"All four the same sex"
+		],
+		"answer": "Three of one sex and one of the other",
+		"explanation": "Out of 16 equally likely birth orders, 6 give a 2–2 split ($\\binom{4}{2}$), but 8 give a 3–1 split (4 with three boys, 4 with three girls). So 3–1 has probability 1/2 against 3/8 for 2–2. 'Even' feels most typical, but there are two ways to be lopsided.",
+		"tags": [
+			"generated",
+			"probability-intuition",
+			"probability",
+			"aha"
+		]
+	},
+	{
+		"id": "gen-general-225",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "A hotel has infinitely many rooms, numbered 1, 2, 3, … and every room is occupied. One more guest arrives. Without evicting anyone or making anyone share, can the manager give the new guest a room?",
+		"choices": [
+			"No: every room is taken, so the hotel is full",
+			"Yes: move every guest from room $n$ to room $n+1$, which frees room 1",
+			"Only if a guest checks out first",
+			"Yes: put the new guest in room $\\infty$"
+		],
+		"answer": "Yes: move every guest from room $n$ to room $n+1$, which frees room 1",
+		"explanation": "This is Hilbert's Hotel. With infinitely many rooms, 'every room is full' doesn't mean 'no room for one more': shifting everyone up by one leaves no guest without a room and frees room 1. There is no room numbered $\\infty$.",
+		"tags": [
+			"generated",
+			"paradox",
+			"infinity",
+			"aha"
+		]
+	},
+	{
+		"id": "gen-general-226",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "Counting all of its overseas territories, which country spans the most time zones?",
+		"choices": [
+			"Russia",
+			"United States",
+			"China",
+			"France"
+		],
+		"answer": "France",
+		"explanation": "Russia has the largest single landmass, with 11 zones. France has territories in the Caribbean, the Indian Ocean and the Pacific (French Polynesia, New Caledonia, Réunion and others), which give it 12 zones, or 13 if you count its Antarctic claim.",
+		"tags": [
+			"generated",
+			"geography",
+			"trivia",
+			"trick"
+		]
+	},
+	{
+		"id": "gen-general-227",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 4,
+		"prompt": "You start with 100 coins and play a game many times. Each round a fair coin is flipped: heads, your wealth grows by 50%; tails, it shrinks by 40%. On average each round increases your wealth by 5%. What happens to a typical player's wealth after 1,000 rounds?",
+		"choices": [
+			"It almost certainly grows, because every round has a positive expected value",
+			"It almost certainly shrinks toward zero, even though the average across all players grows",
+			"It stays around 100, because wins and losses balance out",
+			"It grows for about half the players and shrinks for the other half"
+		],
+		"answer": "It almost certainly shrinks toward zero, even though the average across all players grows",
+		"explanation": "One win and one loss multiply your wealth by $1.5 \\times 0.6 = 0.9$, so a typical run, with roughly equal heads and tails, loses about 5% per round. The 5% average gain comes from a tiny number of extremely lucky players. Growth compounds multiplicatively, so what matters is the geometric mean, not the arithmetic mean.",
+		"tags": [
+			"generated",
+			"probability-intuition",
+			"expected-value",
+			"paradox"
+		]
+	},
+	{
 		"domain": "latex",
 		"type": "choice",
 		"difficulty": 2,
@@ -9396,6 +9721,66 @@
 			"writing",
 			"quantifiers",
 			"analysis"
+		]
+	},
+	{
+		"id": "gen-latex-067",
+		"domain": "latex",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "In inline math, `$\\sum_{i=1}^n a_i$` puts the limits beside the $\\Sigma$ to save line height. Which source forces them directly above and below the $\\Sigma$, while staying in inline math?",
+		"choices": [
+			"`\\sum\\nolimits_{i=1}^n a_i`",
+			"`\\sum\\limits_{i=1}^n a_i`",
+			"`\\sum_{i=1}^n\\limits a_i`",
+			"`\\sum\\above_{i=1}^n a_i`"
+		],
+		"answer": "`\\sum\\limits_{i=1}^n a_i`",
+		"explanation": "`\\limits` must come straight after the operator, before the `_` and `^`. Placed after the limits, it gives the error 'Limit controls must follow a math operator'. `\\nolimits` does the opposite, putting limits beside the operator even in display math. (`\\displaystyle` would also move them, but it enlarges the whole formula too.)",
+		"tags": [
+			"generated",
+			"commands",
+			"operators",
+			"sum",
+			"which-source"
+		]
+	},
+	{
+		"id": "gen-latex-068",
+		"domain": "latex",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "You want to write $17 \\bmod 5 = 2$, with \"mod\" as an upright binary operator spaced like $+$. Which source does that?",
+		"choices": [
+			"`17 \\pmod 5 = 2`",
+			"`17 \\bmod 5 = 2`",
+			"`17 \\text{mod} 5 = 2`",
+			"`17 mod 5 = 2`"
+		],
+		"answer": "`17 \\bmod 5 = 2`",
+		"explanation": "`\\bmod` is the binary-operator form. `\\pmod{5}` writes the parenthesised '(mod 5)' used after a congruence. `\\text{mod}` gets no spacing ('17mod5'). Plain `mod` is typeset as the italic variables $m$, $o$, $d$.",
+		"tags": [
+			"generated",
+			"commands",
+			"operators",
+			"modular-arithmetic",
+			"which-source"
+		]
+	},
+	{
+		"id": "gen-latex-069",
+		"domain": "latex",
+		"type": "self",
+		"difficulty": 4,
+		"prompt": "Write the LaTeX source for this sum, with a two-line condition under the $\\Sigma$, matching this target: $$\\sum_{\\substack{0 < i < m \\\\ 0 < j < n}} P(i, j)$$ Then reveal and compare.",
+		"answer": "\\sum_{\\substack{0 < i < m \\\\ 0 < j < n}} P(i, j)",
+		"explanation": "`\\substack` (from amsmath) stacks several centred lines inside a subscript or superscript, separated by `\\\\`. Putting `\\\\` straight into `_{...}` without it doesn't produce a line break.",
+		"tags": [
+			"generated",
+			"writing",
+			"sum",
+			"commands",
+			"subscripts"
 		]
 	},
 	{
@@ -12210,6 +12595,128 @@
 			"game-theory",
 			"isomorphism",
 			"aha"
+		]
+	},
+	{
+		"id": "gen-logic-149",
+		"domain": "logic",
+		"type": "input",
+		"difficulty": 2,
+		"prompt": "A certain month has five Fridays, five Saturdays and five Sundays. What day of the week is the 1st of that month?",
+		"answer": "Friday",
+		"accepted": [
+			"friday",
+			"FRIDAY",
+			"Fri",
+			"fri"
+		],
+		"explanation": "Four weeks is 28 days, so only the days left over after day 28 occur five times. For three weekdays to occur five times the month needs 31 days. The extra days are the 29th, 30th and 31st, which fall on the same weekdays as the 1st, 2nd and 3rd. Those are Friday, Saturday and Sunday, so the 1st is a Friday.",
+		"tags": [
+			"generated",
+			"deduction",
+			"calendar"
+		]
+	},
+	{
+		"id": "gen-logic-150",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "A town fitted brighter streetlights along Main Street in January. Over the next six months, reported thefts on Main Street fell by 30%. The mayor concludes that the new lights caused the drop. Which fact, if true, most WEAKENS this conclusion?",
+		"choices": [
+			"The new lights are cheaper to run than the old ones",
+			"Residents say Main Street feels safer at night",
+			"Reported thefts fell by about 30% across the whole town in the same period, including streets that got no new lights",
+			"Thefts on Main Street had been rising for two years before January"
+		],
+		"answer": "Reported thefts fell by about 30% across the whole town in the same period, including streets that got no new lights",
+		"explanation": "If streets without new lights saw the same drop, something town-wide explains it, and the lights add nothing. That missing comparison group is what the mayor's argument skips. A prior rising trend actually strengthens the case, and running costs and residents' feelings don't bear on causation.",
+		"tags": [
+			"generated",
+			"informal-logic",
+			"critical-reasoning",
+			"causation"
+		]
+	},
+	{
+		"id": "gen-logic-151",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "\"Crash reports from our app fell by 80% after the latest update, so the update made the app far more stable.\" This argument depends on which unstated assumption?",
+		"choices": [
+			"The update was released to all users at the same time",
+			"The update didn't change how often crashes get reported",
+			"Users care more about stability than about new features",
+			"Crash reports are the only metric the team tracks"
+		],
+		"answer": "The update didn't change how often crashes get reported",
+		"explanation": "The evidence is about reports, and the conclusion is about crashes. That only works if the reporting rate stayed the same. If the update broke the crash reporter, or crashed before it could send anything, reports would fall while stability got worse.",
+		"tags": [
+			"generated",
+			"informal-logic",
+			"critical-reasoning",
+			"assumption"
+		]
+	},
+	{
+		"id": "gen-logic-152",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "Compare these two statements about a school. A: \"Every student admires some teacher.\" B: \"There is a teacher whom every student admires.\" Which relationship holds?",
+		"choices": [
+			"A implies B, but B does not imply A",
+			"B implies A, but A does not imply B",
+			"They are logically equivalent",
+			"Neither implies the other"
+		],
+		"answer": "B implies A, but A does not imply B",
+		"explanation": "If one teacher is admired by everyone (B), then every student admires some teacher, namely that one (A). But A allows each student to admire a different teacher, with no teacher admired by all. Swapping 'every' and 'some' changes the meaning: $\\exists t\\,\\forall s$ implies $\\forall s\\,\\exists t$, but not the other way round.",
+		"tags": [
+			"generated",
+			"quantifiers",
+			"formal-logic",
+			"deduction"
+		]
+	},
+	{
+		"id": "gen-logic-153",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "Claim: \"If $n$ is prime, then $2^n - 1$ is prime.\" Which value of $n$ is a counterexample to this claim?",
+		"choices": [
+			"$n = 4$",
+			"$n = 7$",
+			"$n = 9$",
+			"$n = 11$"
+		],
+		"answer": "$n = 11$",
+		"explanation": "A counterexample to 'if P then Q' needs P true and Q false. For $n = 11$, which is prime, $2^{11} - 1 = 2047 = 23 \\times 89$, which is not. $n = 4$ and $n = 9$ give composite results ($15$, $511$), but since 4 and 9 aren't prime they don't test the claim. $2^7 - 1 = 127$ is prime.",
+		"tags": [
+			"generated",
+			"counterexample",
+			"conditionals",
+			"number-theory"
+		]
+	},
+	{
+		"id": "gen-logic-154",
+		"domain": "logic",
+		"type": "input",
+		"difficulty": 4,
+		"prompt": "Fill this 4×4 grid so that every row and every column contains each of the digits 1, 2, 3, 4 exactly once. Blank cells are unknown. $$\\begin{array}{|c|c|c|c|}\\hline 1 & \\phantom{0} & \\phantom{0} & \\phantom{0} \\\\ \\hline \\phantom{0} & 4 & 1 & \\phantom{0} \\\\ \\hline \\phantom{0} & 1 & \\phantom{0} & 3 \\\\ \\hline \\phantom{0} & \\phantom{0} & 2 & \\phantom{0} \\\\ \\hline \\end{array}$$ What digit goes in the bottom-left corner?",
+		"answer": "4",
+		"accepted": [
+			"four"
+		],
+		"explanation": "Row 3 is missing 2 and 4, and column 3 already has a 2, so row 3 reads 2, 1, 4, 3. Row 2 is missing 2 and 3, and column 1 now has a 1 and a 2, so row 2 starts with 3. Column 1 then holds 1, 3, 2, which leaves 4 for the bottom-left corner. (The whole grid has only one solution.)",
+		"tags": [
+			"generated",
+			"constraint-puzzle",
+			"deduction",
+			"latin-square"
 		]
 	},
 	{
@@ -16044,6 +16551,149 @@
 			"recreational",
 			"powers",
 			"estimation"
+		]
+	},
+	{
+		"id": "gen-math-205",
+		"domain": "math",
+		"type": "choice",
+		"difficulty": 1,
+		"prompt": "Compute: $10 - 10 \\times 0 + 1$",
+		"choices": [
+			"1",
+			"0",
+			"11",
+			"10"
+		],
+		"answer": "11",
+		"explanation": "Multiplication comes first: $10 \\times 0 = 0$, leaving $10 - 0 + 1 = 11$. Working left to right gives $(10-10) \\times 0 + 1 = 1$, which is the trap.",
+		"tags": [
+			"generated",
+			"recreational",
+			"arithmetic",
+			"order-of-operations",
+			"trick"
+		]
+	},
+	{
+		"id": "gen-math-206",
+		"domain": "math",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "A trader buys a horse for €60 and sells it for €70. Then she buys it back for €80 and sells it again for €90. How much profit did she make overall?",
+		"choices": [
+			"€0",
+			"€10",
+			"€20",
+			"€30"
+		],
+		"answer": "€20",
+		"explanation": "Treat them as two separate deals: €70 − €60 = €10, then €90 − €80 = €10, so €20 in total. Equivalently, she spent €140 and took in €160. The €10 'lost' by buying back at 80 is a distraction, since that cost is already counted in the second deal.",
+		"tags": [
+			"generated",
+			"recreational",
+			"word-problem",
+			"trick"
+		]
+	},
+	{
+		"id": "gen-math-207",
+		"domain": "math",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "In a year that is not a leap year, 1 January falls on a Monday. What day of the week is 31 December of that year?",
+		"choices": [
+			"Sunday",
+			"Monday",
+			"Tuesday",
+			"Saturday"
+		],
+		"answer": "Monday",
+		"explanation": "31 December is day 365, which is 364 days after 1 January. $364 = 52 \\times 7$ is a whole number of weeks, so it falls on the same weekday. (This is also why the next year starts one weekday later.)",
+		"tags": [
+			"generated",
+			"recreational",
+			"calendar",
+			"modular-arithmetic"
+		]
+	},
+	{
+		"id": "gen-math-208",
+		"domain": "math",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "Pick any three-digit number and write it twice to make a six-digit number (for example, 472 → 472472). Divide that by 7, divide the result by 11, then divide that by 13. What do you end up with?",
+		"choices": [
+			"Your original three-digit number",
+			"Always 1001",
+			"A number that isn't whole",
+			"Your original number with its digits reversed"
+		],
+		"answer": "Your original three-digit number",
+		"explanation": "Writing $abc$ twice is the same as multiplying it by 1001 ($472 \\times 1001 = 472472$). Since $7 \\times 11 \\times 13 = 1001$, the three divisions undo that multiplication exactly.",
+		"tags": [
+			"generated",
+			"recreational",
+			"number-trick",
+			"divisibility"
+		]
+	},
+	{
+		"id": "gen-math-209",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "A printer numbers the pages of a book starting from page 1, and uses exactly 192 digits in total. How many pages does the book have?",
+		"answer": "100",
+		"accepted": [
+			"100 pages",
+			"one hundred"
+		],
+		"explanation": "Pages 1–9 use 9 digits. Pages 10–99 use $90 \\times 2 = 180$, for 189 so far. The remaining 3 digits are page 100.",
+		"tags": [
+			"generated",
+			"recreational",
+			"counting",
+			"digits"
+		]
+	},
+	{
+		"id": "gen-math-210",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "A string is wound evenly around a cylindrical rod, making exactly 4 full turns from the bottom to the top. The rod is 12 cm tall and its circumference is 4 cm. How long is the string?",
+		"answer": "20",
+		"accepted": [
+			"20 cm",
+			"20cm"
+		],
+		"explanation": "Cut the rod along its length and unroll it into a flat rectangle. The string becomes a straight line that goes $4 \\times 4 = 16$ cm across and 12 cm up. Its length is $\\sqrt{16^2 + 12^2} = 20$ cm.",
+		"tags": [
+			"generated",
+			"recreational",
+			"geometry",
+			"pythagoras",
+			"aha"
+		]
+	},
+	{
+		"id": "gen-math-211",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "What is the 100th digit after the decimal point in the decimal expansion of $\\frac{1}{7}$?",
+		"answer": "8",
+		"accepted": [
+			"eight"
+		],
+		"explanation": "$\\frac{1}{7} = 0.\\overline{142857}$ repeats every 6 digits. $100 = 6 \\times 16 + 4$, so the 100th digit is the 4th digit of the cycle, which is 8.",
+		"tags": [
+			"generated",
+			"recreational",
+			"number-theory",
+			"patterns",
+			"modular-arithmetic"
 		]
 	},
 	{

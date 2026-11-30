@@ -1,0 +1,65 @@
+{
+	"pack": "gen-latex-20261130",
+	"exercises": [
+		{
+			"id": "gen-latex-067",
+			"domain": "latex",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "In inline math, `$\\sum_{i=1}^n a_i$` puts the limits beside the $\\Sigma$ to save line height. Which source forces them directly above and below the $\\Sigma$, while staying in inline math?",
+			"choices": [
+				"`\\sum\\nolimits_{i=1}^n a_i`",
+				"`\\sum\\limits_{i=1}^n a_i`",
+				"`\\sum_{i=1}^n\\limits a_i`",
+				"`\\sum\\above_{i=1}^n a_i`"
+			],
+			"answer": "`\\sum\\limits_{i=1}^n a_i`",
+			"explanation": "`\\limits` must come straight after the operator, before the `_` and `^`. Placed after the limits, it gives the error 'Limit controls must follow a math operator'. `\\nolimits` does the opposite, putting limits beside the operator even in display math. (`\\displaystyle` would also move them, but it enlarges the whole formula too.)",
+			"tags": [
+				"generated",
+				"commands",
+				"operators",
+				"sum",
+				"which-source"
+			]
+		},
+		{
+			"id": "gen-latex-068",
+			"domain": "latex",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "You want to write $17 \\bmod 5 = 2$, with \"mod\" as an upright binary operator spaced like $+$. Which source does that?",
+			"choices": [
+				"`17 \\pmod 5 = 2`",
+				"`17 \\bmod 5 = 2`",
+				"`17 \\text{mod} 5 = 2`",
+				"`17 mod 5 = 2`"
+			],
+			"answer": "`17 \\bmod 5 = 2`",
+			"explanation": "`\\bmod` is the binary-operator form. `\\pmod{5}` writes the parenthesised '(mod 5)' used after a congruence. `\\text{mod}` gets no spacing ('17mod5'). Plain `mod` is typeset as the italic variables $m$, $o$, $d$.",
+			"tags": [
+				"generated",
+				"commands",
+				"operators",
+				"modular-arithmetic",
+				"which-source"
+			]
+		},
+		{
+			"id": "gen-latex-069",
+			"domain": "latex",
+			"type": "self",
+			"difficulty": 4,
+			"prompt": "Write the LaTeX source for this sum, with a two-line condition under the $\\Sigma$, matching this target: $$\\sum_{\\substack{0 < i < m \\\\ 0 < j < n}} P(i, j)$$ Then reveal and compare.",
+			"answer": "\\sum_{\\substack{0 < i < m \\\\ 0 < j < n}} P(i, j)",
+			"explanation": "`\\substack` (from amsmath) stacks several centred lines inside a subscript or superscript, separated by `\\\\`. Putting `\\\\` straight into `_{...}` without it doesn't produce a line break.",
+			"tags": [
+				"generated",
+				"writing",
+				"sum",
+				"commands",
+				"subscripts"
+			]
+		}
+	]
+}

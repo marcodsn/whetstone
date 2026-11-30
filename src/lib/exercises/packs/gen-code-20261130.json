@@ -1,0 +1,128 @@
+{
+	"pack": "gen-code-20261130",
+	"exercises": [
+		{
+			"id": "gen-code-141",
+			"domain": "code",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "On a typical platform where `int` is 4 bytes, what does this C program print? (Give both numbers, separated by a space.)",
+			"code": {
+				"lang": "c",
+				"src": "#include <stdio.h>\n\nint main(void) {\n    char c = 'a';\n    printf(\"%zu %zu\\n\", sizeof(c), sizeof('a'));\n    return 0;\n}"
+			},
+			"answer": "1 4",
+			"accepted": [
+				"1, 4",
+				"1,4"
+			],
+			"explanation": "In C a character literal such as `'a'` has type `int`, not `char`, so `sizeof('a')` is `sizeof(int)`, which is 4. C++ changed this: there `'a'` is a `char`, and the same code prints `1 1`.",
+			"tags": [
+				"generated",
+				"predict-output",
+				"c",
+				"sizeof",
+				"types"
+			]
+		},
+		{
+			"id": "gen-code-142",
+			"domain": "code",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "`capitalize_words` is meant to capitalize the first letter of every word. For which of these inputs does it CRASH?",
+			"code": {
+				"lang": "python",
+				"src": "def capitalize_words(s):\n    return ' '.join(w[0].upper() + w[1:]\n                    for w in s.split(' '))"
+			},
+			"choices": [
+				"`\"hello world\"`",
+				"`\"a b c\"`",
+				"`\"hello  world\"` (two spaces)",
+				"`\"HELLO\"`"
+			],
+			"answer": "`\"hello  world\"` (two spaces)",
+			"explanation": "`s.split(' ')` with an explicit separator keeps empty strings between consecutive spaces: `['hello', '', 'world']`. Then `''[0]` raises `IndexError`. Single-letter words are fine, because `'a'[1:]` is just `''`. Plain `s.split()` (no argument) would skip the empty strings.",
+			"tags": [
+				"generated",
+				"find-the-input",
+				"python",
+				"strings",
+				"edge-case"
+			]
+		},
+		{
+			"id": "gen-code-143",
+			"domain": "code",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "Assume `x` is a declared variable. Three of these conditions behave exactly like `x === null || x === undefined` for every possible value of `x`. Which one does NOT?",
+			"choices": [
+				"`x == null`",
+				"`x == undefined`",
+				"`x === null || typeof x === \"undefined\"`",
+				"`!x`"
+			],
+			"answer": "`!x`",
+			"explanation": "Loose `==` treats `null` and `undefined` as equal to each other and to nothing else, so `x == null` and `x == undefined` match exactly those two values. `!x` is also true for every other falsy value: `0`, `''`, `false` and `NaN`. Using it here would wrongly treat a count of 0 as 'missing'.",
+			"tags": [
+				"generated",
+				"equivalence",
+				"javascript",
+				"coercion",
+				"truthiness"
+			]
+		},
+		{
+			"id": "gen-code-144",
+			"domain": "code",
+			"type": "choice",
+			"difficulty": 4,
+			"prompt": "For a non-negative integer `n`, what does `f(n)` compute?",
+			"code": {
+				"lang": "python",
+				"src": "def f(n):\n    count = 0\n    while n:\n        n //= 5\n        count += n\n    return count"
+			},
+			"choices": [
+				"The number of multiples of 5 from 1 to `n`",
+				"The number of trailing zeros in $n!$",
+				"The number of digits of `n` written in base 5",
+				"$\\lfloor \\log_5 n \\rfloor$"
+			],
+			"answer": "The number of trailing zeros in $n!$",
+			"explanation": "It adds $\\lfloor n/5 \\rfloor + \\lfloor n/25 \\rfloor + \\lfloor n/125 \\rfloor + \\dots$. That counts the factors of 5 in $n!$, and each one pairs with a factor of 2 to make a trailing zero. For example, `f(25)` = 5 + 1 = 6, and $25!$ ends in six zeros. 'Multiples of 5' is only the first term.",
+			"tags": [
+				"generated",
+				"mystery-function",
+				"python",
+				"number-theory",
+				"algorithms"
+			]
+		},
+		{
+			"id": "gen-code-145",
+			"domain": "code",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "This code is meant to print `bad value` when `risky()` raises a `ValueError`, and `generic` for any other error. What actually happens when `risky()` raises a `ValueError`?",
+			"code": {
+				"lang": "python",
+				"src": "try:\n    risky()\nexcept Exception:\n    print(\"generic\")\nexcept ValueError:\n    print(\"bad value\")"
+			},
+			"choices": [
+				"It prints `bad value`, because Python picks the most specific matching `except` clause",
+				"It prints `generic`, because `except` clauses are tried top to bottom and `ValueError` is a subclass of `Exception`",
+				"It prints both lines, one from each matching clause",
+				"It is a `SyntaxError`, because a general `except` may not come before a specific one"
+			],
+			"answer": "It prints `generic`, because `except` clauses are tried top to bottom and `ValueError` is a subclass of `Exception`",
+			"explanation": "Python uses the first `except` clause that matches, not the most specific one. `except Exception` catches every `ValueError`, so the second clause can never run. Python doesn't warn about this. Put specific exceptions before general ones.",
+			"tags": [
+				"generated",
+				"spot-the-bug",
+				"python",
+				"exception-handling"
+			]
+		}
+	]
+}

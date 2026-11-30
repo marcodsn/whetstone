@@ -1,0 +1,148 @@
+{
+	"pack": "gen-math-20261130",
+	"exercises": [
+		{
+			"id": "gen-math-205",
+			"domain": "math",
+			"type": "choice",
+			"difficulty": 1,
+			"prompt": "Compute: $10 - 10 \\times 0 + 1$",
+			"choices": [
+				"1",
+				"0",
+				"11",
+				"10"
+			],
+			"answer": "11",
+			"explanation": "Multiplication comes first: $10 \\times 0 = 0$, leaving $10 - 0 + 1 = 11$. Working left to right gives $(10-10) \\times 0 + 1 = 1$, which is the trap.",
+			"tags": [
+				"generated",
+				"recreational",
+				"arithmetic",
+				"order-of-operations",
+				"trick"
+			]
+		},
+		{
+			"id": "gen-math-206",
+			"domain": "math",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "A trader buys a horse for €60 and sells it for €70. Then she buys it back for €80 and sells it again for €90. How much profit did she make overall?",
+			"choices": [
+				"€0",
+				"€10",
+				"€20",
+				"€30"
+			],
+			"answer": "€20",
+			"explanation": "Treat them as two separate deals: €70 − €60 = €10, then €90 − €80 = €10, so €20 in total. Equivalently, she spent €140 and took in €160. The €10 'lost' by buying back at 80 is a distraction, since that cost is already counted in the second deal.",
+			"tags": [
+				"generated",
+				"recreational",
+				"word-problem",
+				"trick"
+			]
+		},
+		{
+			"id": "gen-math-207",
+			"domain": "math",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "In a year that is not a leap year, 1 January falls on a Monday. What day of the week is 31 December of that year?",
+			"choices": [
+				"Sunday",
+				"Monday",
+				"Tuesday",
+				"Saturday"
+			],
+			"answer": "Monday",
+			"explanation": "31 December is day 365, which is 364 days after 1 January. $364 = 52 \\times 7$ is a whole number of weeks, so it falls on the same weekday. (This is also why the next year starts one weekday later.)",
+			"tags": [
+				"generated",
+				"recreational",
+				"calendar",
+				"modular-arithmetic"
+			]
+		},
+		{
+			"id": "gen-math-208",
+			"domain": "math",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "Pick any three-digit number and write it twice to make a six-digit number (for example, 472 → 472472). Divide that by 7, divide the result by 11, then divide that by 13. What do you end up with?",
+			"choices": [
+				"Your original three-digit number",
+				"Always 1001",
+				"A number that isn't whole",
+				"Your original number with its digits reversed"
+			],
+			"answer": "Your original three-digit number",
+			"explanation": "Writing $abc$ twice is the same as multiplying it by 1001 ($472 \\times 1001 = 472472$). Since $7 \\times 11 \\times 13 = 1001$, the three divisions undo that multiplication exactly.",
+			"tags": [
+				"generated",
+				"recreational",
+				"number-trick",
+				"divisibility"
+			]
+		},
+		{
+			"id": "gen-math-209",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "A printer numbers the pages of a book starting from page 1, and uses exactly 192 digits in total. How many pages does the book have?",
+			"answer": "100",
+			"accepted": [
+				"100 pages",
+				"one hundred"
+			],
+			"explanation": "Pages 1–9 use 9 digits. Pages 10–99 use $90 \\times 2 = 180$, for 189 so far. The remaining 3 digits are page 100.",
+			"tags": [
+				"generated",
+				"recreational",
+				"counting",
+				"digits"
+			]
+		},
+		{
+			"id": "gen-math-210",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "A string is wound evenly around a cylindrical rod, making exactly 4 full turns from the bottom to the top. The rod is 12 cm tall and its circumference is 4 cm. How long is the string?",
+			"answer": "20",
+			"accepted": [
+				"20 cm",
+				"20cm"
+			],
+			"explanation": "Cut the rod along its length and unroll it into a flat rectangle. The string becomes a straight line that goes $4 \\times 4 = 16$ cm across and 12 cm up. Its length is $\\sqrt{16^2 + 12^2} = 20$ cm.",
+			"tags": [
+				"generated",
+				"recreational",
+				"geometry",
+				"pythagoras",
+				"aha"
+			]
+		},
+		{
+			"id": "gen-math-211",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "What is the 100th digit after the decimal point in the decimal expansion of $\\frac{1}{7}$?",
+			"answer": "8",
+			"accepted": [
+				"eight"
+			],
+			"explanation": "$\\frac{1}{7} = 0.\\overline{142857}$ repeats every 6 digits. $100 = 6 \\times 16 + 4$, so the 100th digit is the 4th digit of the cycle, which is 8.",
+			"tags": [
+				"generated",
+				"recreational",
+				"number-theory",
+				"patterns",
+				"modular-arithmetic"
+			]
+		}
+	]
+}
