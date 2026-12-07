@@ -1,0 +1,212 @@
+{
+	"pack": "gen-general-20261207",
+	"exercises": [
+		{
+			"id": "gen-general-228",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "The Canary Islands are named after which animal?",
+			"choices": [
+				"Canary birds",
+				"Dogs",
+				"Goats",
+				"Rabbits"
+			],
+			"answer": "Dogs",
+			"explanation": "The Latin name *Canariae Insulae* means 'islands of the dogs'. The canary bird was named after the islands, not the other way round.",
+			"tags": [
+				"generated",
+				"trivia",
+				"naming-trap",
+				"geography"
+			]
+		},
+		{
+			"id": "gen-general-229",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "Which country has more ancient pyramids: Egypt or Sudan?",
+			"choices": [
+				"Egypt",
+				"Sudan",
+				"They have about the same number"
+			],
+			"answer": "Sudan",
+			"explanation": "The Nubian kingdoms of Kush built well over 200 pyramids in what is now Sudan (at sites such as Meroë), compared with roughly 120–140 known in Egypt. Sudan's are smaller and steeper, and far less famous.",
+			"tags": [
+				"generated",
+				"trivia",
+				"history",
+				"myth-busting"
+			]
+		},
+		{
+			"id": "gen-general-230",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "Earth's circumference at the equator is about 40,000 km. Purely because of the planet's daily rotation, roughly how fast is a person standing on the equator moving?",
+			"choices": [
+				"About 170 km/h",
+				"About 1,700 km/h",
+				"About 17,000 km/h",
+				"About 107,000 km/h"
+			],
+			"answer": "About 1,700 km/h",
+			"explanation": "One lap of 40,000 km every 24 hours is $40{,}000 / 24 \\approx 1{,}670$ km/h — faster than the speed of sound at sea level. (107,000 km/h is Earth's speed around the Sun.)",
+			"tags": [
+				"generated",
+				"estimation",
+				"scale",
+				"astronomy"
+			]
+		},
+		{
+			"id": "gen-general-231",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "A truck is wedged under a low bridge — it is just a couple of centimetres too tall. Engineers argue about cutting the roof or jacking up the bridge. A passing child suggests a far simpler fix. What is it?",
+			"choices": [
+				"Grease the roof of the truck",
+				"Let some air out of the tyres",
+				"Wait for a cold night so the metal contracts",
+				"Reverse out at full throttle"
+			],
+			"answer": "Let some air out of the tyres",
+			"explanation": "Deflating the tyres a little lowers the whole truck by the few centimetres needed, and it can simply drive out. The experts were fixated on the top of the truck; the answer was at the bottom.",
+			"tags": [
+				"generated",
+				"lateral",
+				"aha",
+				"classic"
+			]
+		},
+		{
+			"id": "gen-general-232",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "In a 6-from-49 lottery, how does the ticket 1-2-3-4-5-6 compare with a ticket of six 'random-looking' numbers?",
+			"choices": [
+				"It is far less likely to win — a real draw almost never produces a run",
+				"It is just as likely to win, but a worse bet: thousands of people pick it, so the jackpot would be split many ways",
+				"It is slightly more likely to win, because low numbers are drawn more often",
+				"It is exactly as good a bet as any other ticket in every respect"
+			],
+			"answer": "It is just as likely to win, but a worse bet: thousands of people pick it, so the jackpot would be split many ways",
+			"explanation": "Every combination has the same 1-in-13,983,816 chance. But popular patterns (1–6, birthdays, diagonals on the slip) are chosen by huge numbers of players, so if they ever come up the prize is shared. The probability is equal; the expected payout is not.",
+			"tags": [
+				"generated",
+				"probability-intuition",
+				"expected-value",
+				"cognitive-bias"
+			]
+		},
+		{
+			"id": "gen-general-233",
+			"domain": "general",
+			"type": "input",
+			"difficulty": 2,
+			"prompt": "The forecast says a 50% chance of rain on Saturday and a 50% chance of rain on Sunday, and the two days are independent. What is the percent chance that it rains at some point during the weekend?",
+			"answer": "75",
+			"accepted": [
+				"75",
+				"75%",
+				"75 %",
+				"0.75",
+				"3/4",
+				"75 percent"
+			],
+			"explanation": "Not 100% — probabilities of overlapping events don't simply add. The weekend stays dry only if both days are dry: $0.5 \\times 0.5 = 0.25$, so the chance of some rain is $1 - 0.25 = 75\\%$.",
+			"tags": [
+				"generated",
+				"probability-intuition",
+				"probability",
+				"reading-trap"
+			]
+		},
+		{
+			"id": "gen-general-234",
+			"domain": "general",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "Name an English word that contains each of the five vowels A, E, I, O, U exactly once, in alphabetical order.",
+			"answer": "facetious",
+			"accepted": [
+				"facetious",
+				"abstemious",
+				"facetiously",
+				"abstemiously",
+				"arsenious",
+				"caesious"
+			],
+			"explanation": "FACETIOUS (a-e-i-o-u) is the classic answer; ABSTEMIOUS works too. Add -LY to either and you even get the 'sometimes vowel' Y in the right place.",
+			"tags": [
+				"generated",
+				"wordplay",
+				"language",
+				"trivia"
+			]
+		},
+		{
+			"id": "gen-general-235",
+			"domain": "general",
+			"type": "self",
+			"difficulty": 3,
+			"prompt": "You have 10 coins and 3 cups. Put all 10 coins into the cups so that every cup contains an odd number of coins. (No tricks with breaking coins.) Work out how, then reveal and compare.",
+			"answer": "Nest the cups. For example, put 5 coins in cup A and 5 coins in cup B, then stand cup B inside the empty cup C. Now A contains 5, B contains 5, and C contains 5 (the ones inside B) — all odd.",
+			"explanation": "Three odd numbers always add up to an odd number, so with separate cups it is impossible to total 10. The only way out is to let one coin be 'in' two cups at once, which nesting allows.",
+			"tags": [
+				"generated",
+				"lateral",
+				"aha",
+				"puzzle",
+				"parity"
+			]
+		},
+		{
+			"id": "gen-general-236",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "In which month is Earth closest to the Sun?",
+			"choices": [
+				"January",
+				"March",
+				"July",
+				"September"
+			],
+			"answer": "January",
+			"explanation": "Earth reaches perihelion in early January — in the depths of the northern winter. Seasons come from the tilt of Earth's axis, not from its distance to the Sun, which varies by only about 3%.",
+			"tags": [
+				"generated",
+				"myth-busting",
+				"astronomy",
+				"trivia"
+			]
+		},
+		{
+			"id": "gen-general-237",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "Which was invented first: the fax machine or the telephone?",
+			"choices": [
+				"The telephone — by about three decades",
+				"The fax machine — by about three decades",
+				"Both were patented in the same year"
+			],
+			"answer": "The fax machine — by about three decades",
+			"explanation": "Alexander Bain patented an 'electric printing telegraph' that could transmit images in 1843; Bell's telephone patent dates from 1876. Faxes over telegraph wires were in commercial use in France in the 1860s.",
+			"tags": [
+				"generated",
+				"history",
+				"timeline",
+				"trivia"
+			]
+		}
+	]
+}

@@ -1,0 +1,70 @@
+{
+	"pack": "gen-latex-20261207",
+	"exercises": [
+		{
+			"id": "gen-latex-070",
+			"domain": "latex",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "Which source produces the inner product $\\langle u, v \\rangle$ with proper angle brackets?",
+			"choices": [
+				"`<u, v>`",
+				"`\\langle u, v \\rangle`",
+				"`\\lbrace u, v \\rbrace`",
+				"`\\angle u, v \\angle`"
+			],
+			"answer": "`\\langle u, v \\rangle`",
+			"explanation": "`\\langle` and `\\rangle` are delimiters. The keyboard characters `<` and `>` are relation symbols: they come out wider, flatter, and with relation spacing around them, as in $<u, v>$.",
+			"tags": [
+				"generated",
+				"which-source",
+				"symbols",
+				"delimiters"
+			]
+		},
+		{
+			"id": "gen-latex-071",
+			"domain": "latex",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "A student wants $\\left.\\frac{df}{dx}\\right|_{x=0}$ and writes `\\frac{df}{dx} \\right|_{x=0}`, which fails with \"Extra \\right\". What is the idiomatic fix?",
+			"choices": [
+				"Add `\\left|` before the fraction — the two delimiters must be the same symbol",
+				"Add `\\left.` before the fraction — an invisible delimiter that pairs with `\\right|`",
+				"Add `\\left{}` before the fraction — an empty group counts as a delimiter",
+				"Replace `\\right|` with `\\Right|`"
+			],
+			"answer": "Add `\\left.` before the fraction — an invisible delimiter that pairs with `\\right|`",
+			"explanation": "Every `\\right` needs a matching `\\left`, but they don't have to be the same symbol. A period after `\\left` or `\\right` means 'no visible delimiter', which is exactly what an evaluation bar needs.",
+			"tags": [
+				"generated",
+				"spot-the-bug",
+				"delimiters",
+				"gotcha",
+				"calculus"
+			]
+		},
+		{
+			"id": "gen-latex-072",
+			"domain": "latex",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "In ordinary LaTeX text (not math mode), a student types the line `Over 50% of students passed.` What appears in the output for that line?",
+			"choices": [
+				"Over 50% of students passed.",
+				"Over 50",
+				"Over 50 of students passed.",
+				"Nothing — it stops with \"Missing $ inserted\""
+			],
+			"answer": "Over 50",
+			"explanation": "`%` starts a comment: everything after it on that line is ignored (and the line break is swallowed too). To print a percent sign, write `50\\%`.",
+			"tags": [
+				"generated",
+				"render-prediction",
+				"text-mode",
+				"gotcha",
+				"comments"
+			]
+		}
+	]
+}

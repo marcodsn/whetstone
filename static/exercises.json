@@ -4055,6 +4055,136 @@
 		]
 	},
 	{
+		"id": "gen-code-146",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "`xs` is a list of at least two numbers. What does `f` return?",
+		"code": {
+			"lang": "python",
+			"src": "def f(xs):\n    a = b = float('-inf')\n    for x in xs:\n        if x > a:\n            a, b = x, a\n        elif x > b:\n            b = x\n    return b"
+		},
+		"choices": [
+			"The largest element",
+			"The second-largest element, counting duplicates separately (`[5, 5, 3]` → `5`)",
+			"The second-largest distinct value (`[5, 5, 3]` → `3`)",
+			"The smallest element"
+		],
+		"answer": "The second-largest element, counting duplicates separately (`[5, 5, 3]` → `5`)",
+		"explanation": "`a` tracks the maximum and `b` the runner-up. A repeat of the maximum fails `x > a` but passes `x > b`, so it becomes the runner-up. To get the second-largest *distinct* value you would need `elif a > x > b`.",
+		"tags": [
+			"generated",
+			"python",
+			"reverse-engineer",
+			"what-does-it-compute",
+			"algorithms",
+			"edge-case"
+		]
+	},
+	{
+		"id": "gen-code-147",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "`largest` is meant to return the largest element of a non-empty array. For which of these inputs does it return the WRONG answer?",
+		"code": {
+			"lang": "c",
+			"src": "int largest(const int *a, int n) {\n    int best = 0;\n    for (int i = 0; i < n; i++)\n        if (a[i] > best) best = a[i];\n    return best;\n}"
+		},
+		"choices": [
+			"`{3, 1, 2}`",
+			"`{0, 0}`",
+			"`{-3, -1, -2}`",
+			"`{5}`"
+		],
+		"answer": "`{-3, -1, -2}`",
+		"explanation": "`best` starts at 0, so with all-negative input nothing ever beats it and the function returns 0, which isn't even in the array. Initialise with `a[0]` instead.",
+		"tags": [
+			"generated",
+			"c",
+			"find-the-input",
+			"edge-case",
+			"initialization"
+		]
+	},
+	{
+		"id": "gen-code-148",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "Which expression belongs in the blank so that `clamp` restricts `x` to the range `[lo, hi]`?",
+		"code": {
+			"lang": "javascript",
+			"src": "function clamp(x, lo, hi) {\n  return ____;\n}\n// clamp(15, 0, 10) -> 10\n// clamp(-5, 0, 10) -> 0\n// clamp(7, 0, 10)  -> 7"
+		},
+		"choices": [
+			"`Math.max(Math.min(x, lo), hi)`",
+			"`Math.min(Math.max(x, lo), hi)`",
+			"`Math.max(Math.max(x, lo), hi)`",
+			"`Math.min(Math.min(x, lo), hi)`"
+		],
+		"answer": "`Math.min(Math.max(x, lo), hi)`",
+		"explanation": "`Math.max(x, lo)` lifts values that are too small up to `lo`; the outer `Math.min(…, hi)` then caps values that are too big. Swapping min and max always returns `hi`, since `Math.min(x, lo)` can never exceed it.",
+		"tags": [
+			"generated",
+			"javascript",
+			"fill-in-the-blank",
+			"stdlib",
+			"math"
+		]
+	},
+	{
+		"id": "gen-code-149",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "For an integer `x`, which condition is equivalent to the one in this `if`?",
+		"code": {
+			"lang": "python",
+			"src": "if not (x < 0 or x > 9):\n    handle(x)"
+		},
+		"choices": [
+			"`x >= 0 or x <= 9`",
+			"`0 < x < 9`",
+			"`0 <= x <= 9`",
+			"`x >= 0 and x > 9`"
+		],
+		"answer": "`0 <= x <= 9`",
+		"explanation": "De Morgan: `not (A or B)` is `(not A) and (not B)`, i.e. `x >= 0 and x <= 9`. The version with `or` is true for every integer; the strict version wrongly excludes 0 and 9.",
+		"tags": [
+			"generated",
+			"python",
+			"equivalence",
+			"de-morgan",
+			"booleans",
+			"refactoring"
+		]
+	},
+	{
+		"id": "gen-code-150",
+		"domain": "code",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "How many times is `fib` called in total (what number is logged)?",
+		"code": {
+			"lang": "javascript",
+			"src": "let calls = 0;\nfunction fib(n) {\n  calls++;\n  return n < 2 ? n : fib(n - 1) + fib(n - 2);\n}\nfib(5);\nconsole.log(calls);"
+		},
+		"answer": "15",
+		"accepted": [
+			"15"
+		],
+		"explanation": "Let $C(n)$ be the number of calls: $C(0) = C(1) = 1$ and $C(n) = 1 + C(n-1) + C(n-2)$, giving 1, 1, 3, 5, 9, 15. The call tree grows like the Fibonacci numbers themselves — hence the exponential running time.",
+		"tags": [
+			"generated",
+			"javascript",
+			"count-the-calls",
+			"trace",
+			"recursion",
+			"predict-output"
+		]
+	},
+	{
 		"domain": "general",
 		"type": "self",
 		"difficulty": 3,
@@ -8510,6 +8640,213 @@
 		]
 	},
 	{
+		"id": "gen-general-228",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "The Canary Islands are named after which animal?",
+		"choices": [
+			"Canary birds",
+			"Dogs",
+			"Goats",
+			"Rabbits"
+		],
+		"answer": "Dogs",
+		"explanation": "The Latin name *Canariae Insulae* means 'islands of the dogs'. The canary bird was named after the islands, not the other way round.",
+		"tags": [
+			"generated",
+			"trivia",
+			"naming-trap",
+			"geography"
+		]
+	},
+	{
+		"id": "gen-general-229",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "Which country has more ancient pyramids: Egypt or Sudan?",
+		"choices": [
+			"Egypt",
+			"Sudan",
+			"They have about the same number"
+		],
+		"answer": "Sudan",
+		"explanation": "The Nubian kingdoms of Kush built well over 200 pyramids in what is now Sudan (at sites such as Meroë), compared with roughly 120–140 known in Egypt. Sudan's are smaller and steeper, and far less famous.",
+		"tags": [
+			"generated",
+			"trivia",
+			"history",
+			"myth-busting"
+		]
+	},
+	{
+		"id": "gen-general-230",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "Earth's circumference at the equator is about 40,000 km. Purely because of the planet's daily rotation, roughly how fast is a person standing on the equator moving?",
+		"choices": [
+			"About 170 km/h",
+			"About 1,700 km/h",
+			"About 17,000 km/h",
+			"About 107,000 km/h"
+		],
+		"answer": "About 1,700 km/h",
+		"explanation": "One lap of 40,000 km every 24 hours is $40{,}000 / 24 \\approx 1{,}670$ km/h — faster than the speed of sound at sea level. (107,000 km/h is Earth's speed around the Sun.)",
+		"tags": [
+			"generated",
+			"estimation",
+			"scale",
+			"astronomy"
+		]
+	},
+	{
+		"id": "gen-general-231",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "A truck is wedged under a low bridge — it is just a couple of centimetres too tall. Engineers argue about cutting the roof or jacking up the bridge. A passing child suggests a far simpler fix. What is it?",
+		"choices": [
+			"Grease the roof of the truck",
+			"Let some air out of the tyres",
+			"Wait for a cold night so the metal contracts",
+			"Reverse out at full throttle"
+		],
+		"answer": "Let some air out of the tyres",
+		"explanation": "Deflating the tyres a little lowers the whole truck by the few centimetres needed, and it can simply drive out. The experts were fixated on the top of the truck; the answer was at the bottom.",
+		"tags": [
+			"generated",
+			"lateral",
+			"aha",
+			"classic"
+		]
+	},
+	{
+		"id": "gen-general-232",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "In a 6-from-49 lottery, how does the ticket 1-2-3-4-5-6 compare with a ticket of six 'random-looking' numbers?",
+		"choices": [
+			"It is far less likely to win — a real draw almost never produces a run",
+			"It is just as likely to win, but a worse bet: thousands of people pick it, so the jackpot would be split many ways",
+			"It is slightly more likely to win, because low numbers are drawn more often",
+			"It is exactly as good a bet as any other ticket in every respect"
+		],
+		"answer": "It is just as likely to win, but a worse bet: thousands of people pick it, so the jackpot would be split many ways",
+		"explanation": "Every combination has the same 1-in-13,983,816 chance. But popular patterns (1–6, birthdays, diagonals on the slip) are chosen by huge numbers of players, so if they ever come up the prize is shared. The probability is equal; the expected payout is not.",
+		"tags": [
+			"generated",
+			"probability-intuition",
+			"expected-value",
+			"cognitive-bias"
+		]
+	},
+	{
+		"id": "gen-general-233",
+		"domain": "general",
+		"type": "input",
+		"difficulty": 2,
+		"prompt": "The forecast says a 50% chance of rain on Saturday and a 50% chance of rain on Sunday, and the two days are independent. What is the percent chance that it rains at some point during the weekend?",
+		"answer": "75",
+		"accepted": [
+			"75",
+			"75%",
+			"75 %",
+			"0.75",
+			"3/4",
+			"75 percent"
+		],
+		"explanation": "Not 100% — probabilities of overlapping events don't simply add. The weekend stays dry only if both days are dry: $0.5 \\times 0.5 = 0.25$, so the chance of some rain is $1 - 0.25 = 75\\%$.",
+		"tags": [
+			"generated",
+			"probability-intuition",
+			"probability",
+			"reading-trap"
+		]
+	},
+	{
+		"id": "gen-general-234",
+		"domain": "general",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "Name an English word that contains each of the five vowels A, E, I, O, U exactly once, in alphabetical order.",
+		"answer": "facetious",
+		"accepted": [
+			"facetious",
+			"abstemious",
+			"facetiously",
+			"abstemiously",
+			"arsenious",
+			"caesious"
+		],
+		"explanation": "FACETIOUS (a-e-i-o-u) is the classic answer; ABSTEMIOUS works too. Add -LY to either and you even get the 'sometimes vowel' Y in the right place.",
+		"tags": [
+			"generated",
+			"wordplay",
+			"language",
+			"trivia"
+		]
+	},
+	{
+		"id": "gen-general-235",
+		"domain": "general",
+		"type": "self",
+		"difficulty": 3,
+		"prompt": "You have 10 coins and 3 cups. Put all 10 coins into the cups so that every cup contains an odd number of coins. (No tricks with breaking coins.) Work out how, then reveal and compare.",
+		"answer": "Nest the cups. For example, put 5 coins in cup A and 5 coins in cup B, then stand cup B inside the empty cup C. Now A contains 5, B contains 5, and C contains 5 (the ones inside B) — all odd.",
+		"explanation": "Three odd numbers always add up to an odd number, so with separate cups it is impossible to total 10. The only way out is to let one coin be 'in' two cups at once, which nesting allows.",
+		"tags": [
+			"generated",
+			"lateral",
+			"aha",
+			"puzzle",
+			"parity"
+		]
+	},
+	{
+		"id": "gen-general-236",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "In which month is Earth closest to the Sun?",
+		"choices": [
+			"January",
+			"March",
+			"July",
+			"September"
+		],
+		"answer": "January",
+		"explanation": "Earth reaches perihelion in early January — in the depths of the northern winter. Seasons come from the tilt of Earth's axis, not from its distance to the Sun, which varies by only about 3%.",
+		"tags": [
+			"generated",
+			"myth-busting",
+			"astronomy",
+			"trivia"
+		]
+	},
+	{
+		"id": "gen-general-237",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "Which was invented first: the fax machine or the telephone?",
+		"choices": [
+			"The telephone — by about three decades",
+			"The fax machine — by about three decades",
+			"Both were patented in the same year"
+		],
+		"answer": "The fax machine — by about three decades",
+		"explanation": "Alexander Bain patented an 'electric printing telegraph' that could transmit images in 1843; Bell's telephone patent dates from 1876. Faxes over telegraph wires were in commercial use in France in the 1860s.",
+		"tags": [
+			"generated",
+			"history",
+			"timeline",
+			"trivia"
+		]
+	},
+	{
 		"domain": "latex",
 		"type": "choice",
 		"difficulty": 2,
@@ -9781,6 +10118,71 @@
 			"sum",
 			"commands",
 			"subscripts"
+		]
+	},
+	{
+		"id": "gen-latex-070",
+		"domain": "latex",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "Which source produces the inner product $\\langle u, v \\rangle$ with proper angle brackets?",
+		"choices": [
+			"`<u, v>`",
+			"`\\langle u, v \\rangle`",
+			"`\\lbrace u, v \\rbrace`",
+			"`\\angle u, v \\angle`"
+		],
+		"answer": "`\\langle u, v \\rangle`",
+		"explanation": "`\\langle` and `\\rangle` are delimiters. The keyboard characters `<` and `>` are relation symbols: they come out wider, flatter, and with relation spacing around them, as in $<u, v>$.",
+		"tags": [
+			"generated",
+			"which-source",
+			"symbols",
+			"delimiters"
+		]
+	},
+	{
+		"id": "gen-latex-071",
+		"domain": "latex",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "A student wants $\\left.\\frac{df}{dx}\\right|_{x=0}$ and writes `\\frac{df}{dx} \\right|_{x=0}`, which fails with \"Extra \\right\". What is the idiomatic fix?",
+		"choices": [
+			"Add `\\left|` before the fraction — the two delimiters must be the same symbol",
+			"Add `\\left.` before the fraction — an invisible delimiter that pairs with `\\right|`",
+			"Add `\\left{}` before the fraction — an empty group counts as a delimiter",
+			"Replace `\\right|` with `\\Right|`"
+		],
+		"answer": "Add `\\left.` before the fraction — an invisible delimiter that pairs with `\\right|`",
+		"explanation": "Every `\\right` needs a matching `\\left`, but they don't have to be the same symbol. A period after `\\left` or `\\right` means 'no visible delimiter', which is exactly what an evaluation bar needs.",
+		"tags": [
+			"generated",
+			"spot-the-bug",
+			"delimiters",
+			"gotcha",
+			"calculus"
+		]
+	},
+	{
+		"id": "gen-latex-072",
+		"domain": "latex",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "In ordinary LaTeX text (not math mode), a student types the line `Over 50% of students passed.` What appears in the output for that line?",
+		"choices": [
+			"Over 50% of students passed.",
+			"Over 50",
+			"Over 50 of students passed.",
+			"Nothing — it stops with \"Missing $ inserted\""
+		],
+		"answer": "Over 50",
+		"explanation": "`%` starts a comment: everything after it on that line is ignored (and the line break is swallowed too). To print a percent sign, write `50\\%`.",
+		"tags": [
+			"generated",
+			"render-prediction",
+			"text-mode",
+			"gotcha",
+			"comments"
 		]
 	},
 	{
@@ -12717,6 +13119,134 @@
 			"constraint-puzzle",
 			"deduction",
 			"latin-square"
+		]
+	},
+	{
+		"id": "gen-logic-155",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "Three glasses stand in a row: the middle one is upside down, the other two are upright. A move consists of turning over exactly two glasses at once (any two). Can you get all three glasses upright?",
+		"choices": [
+			"Yes — in one move",
+			"Yes — but it takes at least three moves",
+			"No — the number of upside-down glasses always stays odd",
+			"No — but only because glasses can't be turned twice"
+		],
+		"answer": "No — the number of upside-down glasses always stays odd",
+		"explanation": "Each move changes the number of upside-down glasses by $-2$, $0$ or $+2$, so its parity never changes. It starts at 1 (odd) and the goal needs 0 (even). Getting all three upside down, by contrast, takes a single move.",
+		"tags": [
+			"generated",
+			"invariant",
+			"parity",
+			"format-impossibility",
+			"puzzle"
+		]
+	},
+	{
+		"id": "gen-logic-156",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "Question: *Did Dana attend the meeting?*\n\n(1) If Dana attended, then Eli attended.\n(2) Eli did not attend.\n\nWhich statements are enough to settle the question?",
+		"choices": [
+			"(1) alone is enough",
+			"(2) alone is enough",
+			"Both together are enough, but neither alone",
+			"Even both together are not enough"
+		],
+		"answer": "Both together are enough, but neither alone",
+		"explanation": "(1) alone leaves Dana open; (2) alone says nothing about Dana. Together they give modus tollens: Dana did not attend. The question is settled — a definite 'no' is still a definite answer.",
+		"tags": [
+			"generated",
+			"data-sufficiency",
+			"format-data-sufficiency",
+			"conditionals",
+			"modus-tollens"
+		]
+	},
+	{
+		"id": "gen-logic-157",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "Three perfect logicians walk into a bar. The bartender asks: \"Does everyone want a beer?\" The first says \"I don't know.\" The second says \"I don't know.\" The third says \"Yes.\" What do we learn about the first two?",
+		"choices": [
+			"Both want a beer — anyone who didn't would have answered \"No\"",
+			"Neither wants a beer",
+			"Exactly one of them wants a beer",
+			"Nothing — \"I don't know\" carries no information"
+		],
+		"answer": "Both want a beer — anyone who didn't would have answered \"No\"",
+		"explanation": "A logician who did not want a beer would know that not everyone does, and say \"No\". Saying \"I don't know\" therefore reveals \"I want one, but I can't speak for the others\" — which is what lets the third answer \"Yes\".",
+		"tags": [
+			"generated",
+			"common-knowledge",
+			"deduction",
+			"format-inference-from-silence",
+			"classic"
+		]
+	},
+	{
+		"id": "gen-logic-158",
+		"domain": "logic",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "A jeweller has four pieces of chain, each made of 3 closed links. She wants to join them into a single closed loop of 12 links. What is the smallest number of links she must cut open (and then re-close)?",
+		"answer": "3",
+		"accepted": [
+			"3",
+			"three"
+		],
+		"explanation": "Don't open one link per piece (that takes 4). Instead cut open all three links of one piece and use them as connectors between the other three pieces, closing the ring.",
+		"tags": [
+			"generated",
+			"optimization",
+			"lateral",
+			"format-minimum-moves",
+			"classic"
+		]
+	},
+	{
+		"id": "gen-logic-159",
+		"domain": "logic",
+		"type": "input",
+		"difficulty": 4,
+		"prompt": "Crack the 3-digit code from these clues:\n\n- **6 8 2** — one digit is correct and in the right place\n- **6 1 4** — one digit is correct but in the wrong place\n- **2 0 6** — two digits are correct but both in the wrong place\n- **7 3 8** — nothing is correct\n- **7 8 0** — one digit is correct but in the wrong place\n\nWhat is the code?",
+		"answer": "042",
+		"accepted": [
+			"042",
+			"0 4 2",
+			"0-4-2"
+		],
+		"explanation": "Clue 4 kills 7, 3, 8, so clue 5 says 0 is in the code but not last. If 6 were in the code, clues 1 and 2 would put it both in and not in first place — so 6 is out. Then clue 1 fixes 2 in last place, clue 3 puts 0 first (not second), and clue 2 gives 4 in the middle.",
+		"tags": [
+			"generated",
+			"code-breaking",
+			"format-code-breaking",
+			"deduction",
+			"constraint-puzzle"
+		]
+	},
+	{
+		"id": "gen-logic-160",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "A stairway light is wired to two switches, one at the bottom and one at the top: flipping either switch always toggles the light. With both switches down, the light is off. Let $A$ = \"bottom switch is up\" and $B$ = \"top switch is up\". The light is on exactly when…",
+		"choices": [
+			"$A$ AND $B$",
+			"$A$ OR $B$",
+			"$A$ XOR $B$",
+			"$A$ NAND $B$"
+		],
+		"answer": "$A$ XOR $B$",
+		"explanation": "Off at (down, down), and each flip toggles: so it is on when exactly one switch is up, and off again when both are. That is exclusive-or — the truth table of a two-way switch circuit.",
+		"tags": [
+			"generated",
+			"boolean-algebra",
+			"format-model-as-gate",
+			"propositional"
 		]
 	},
 	{
@@ -16694,6 +17224,144 @@
 			"number-theory",
 			"patterns",
 			"modular-arithmetic"
+		]
+	},
+	{
+		"id": "gen-math-212",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 1,
+		"prompt": "Percentages commute: $a\\%$ of $b$ is the same as $b\\%$ of $a$. Use that to work out $8\\%$ of $50$ in your head.",
+		"answer": "4",
+		"accepted": [
+			"4",
+			"4.0"
+		],
+		"explanation": "$8\\%$ of $50$ equals $50\\%$ of $8$, which is just half of 8. Both are $\\frac{8 \\times 50}{100}$.",
+		"tags": [
+			"generated",
+			"mental-math",
+			"arithmetic-trick",
+			"format-shortcut"
+		]
+	},
+	{
+		"id": "gen-math-213",
+		"domain": "math",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "Exactly one of these sets of three lengths can NOT be the sides of a triangle. Which one?",
+		"choices": [
+			"3, 4, 5",
+			"5, 5, 9",
+			"2, 3, 6",
+			"7, 10, 16"
+		],
+		"answer": "2, 3, 6",
+		"explanation": "A triangle needs its two shorter sides to add up to more than the longest. $2 + 3 = 5 < 6$, so those sticks can't close up. The others pass: $3+4>5$, $5+5>9$, $7+10>16$.",
+		"tags": [
+			"generated",
+			"geometry",
+			"recreational",
+			"format-which-one",
+			"triangle-inequality"
+		]
+	},
+	{
+		"id": "gen-math-214",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 2,
+		"prompt": "A clock strikes once at 1 o'clock, twice at 2 o'clock, and so on up to twelve times at 12 o'clock (and never on the half-hours). How many times does it strike in total over one 12-hour cycle?",
+		"answer": "78",
+		"accepted": [
+			"78",
+			"78 times"
+		],
+		"explanation": "$1 + 2 + \\dots + 12 = \\frac{12 \\times 13}{2} = 78$. Pair the ends: $1+12$, $2+11$, … gives six pairs of 13.",
+		"tags": [
+			"generated",
+			"recreational",
+			"word-problem",
+			"format-word-problem",
+			"series"
+		]
+	},
+	{
+		"id": "gen-math-215",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 2,
+		"prompt": "Given that $37 \\times 3 = 111$, work out $37 \\times 27$ in your head.",
+		"answer": "999",
+		"explanation": "$27 = 3 \\times 9$, so $37 \\times 27 = 111 \\times 9 = 999$. Every multiple of 3 times 37 is a repdigit up to $37 \\times 27$.",
+		"tags": [
+			"generated",
+			"mental-math",
+			"arithmetic-trick",
+			"format-shortcut",
+			"recreational"
+		]
+	},
+	{
+		"id": "gen-math-216",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "Three standard dice are stacked in a tower. (On a standard die, opposite faces add up to 7.) You can see that the very top face shows a 3. What is the sum of the five hidden horizontal faces — the bottom of the top die, and the tops and bottoms of the other two?",
+		"answer": "18",
+		"accepted": [
+			"18"
+		],
+		"explanation": "The top and bottom of each die add up to 7, so the six horizontal faces total $21$. Remove the visible 3 and $18$ is left — no need to know which numbers are where.",
+		"tags": [
+			"generated",
+			"recreational",
+			"aha",
+			"format-insight",
+			"dice"
+		]
+	},
+	{
+		"id": "gen-math-217",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "A two-digit number is equal to exactly twice the product of its digits. What is the number?",
+		"answer": "36",
+		"accepted": [
+			"36"
+		],
+		"explanation": "$10a + b = 2ab$ gives $b = \\frac{10a}{2a-1}$, which is a whole digit only for $a = 3$, $b = 6$: indeed $2 \\times 3 \\times 6 = 36$.",
+		"tags": [
+			"generated",
+			"recreational",
+			"number-theory",
+			"format-digit-puzzle",
+			"algebra"
+		]
+	},
+	{
+		"id": "gen-math-218",
+		"domain": "math",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "A sheet of paper has a special property: cut it in half across its long side and each half has exactly the same proportions as the original sheet. What is the ratio of its long side to its short side?",
+		"choices": [
+			"$\\frac{3}{2}$",
+			"$\\sqrt{2}$",
+			"$\\frac{1+\\sqrt{5}}{2}$",
+			"$2$"
+		],
+		"answer": "$\\sqrt{2}$",
+		"explanation": "If the sides are $L$ and $W$, the half-sheet has sides $W$ and $L/2$. Same shape means $\\frac{L}{W} = \\frac{W}{L/2}$, so $L^2 = 2W^2$. This is exactly how A4, A3, … paper is defined.",
+		"tags": [
+			"generated",
+			"geometry",
+			"recreational",
+			"aha",
+			"format-insight",
+			"ratios"
 		]
 	},
 	{

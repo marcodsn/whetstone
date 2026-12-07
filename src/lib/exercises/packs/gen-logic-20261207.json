@@ -1,0 +1,133 @@
+{
+	"pack": "gen-logic-20261207",
+	"exercises": [
+		{
+			"id": "gen-logic-155",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "Three glasses stand in a row: the middle one is upside down, the other two are upright. A move consists of turning over exactly two glasses at once (any two). Can you get all three glasses upright?",
+			"choices": [
+				"Yes — in one move",
+				"Yes — but it takes at least three moves",
+				"No — the number of upside-down glasses always stays odd",
+				"No — but only because glasses can't be turned twice"
+			],
+			"answer": "No — the number of upside-down glasses always stays odd",
+			"explanation": "Each move changes the number of upside-down glasses by $-2$, $0$ or $+2$, so its parity never changes. It starts at 1 (odd) and the goal needs 0 (even). Getting all three upside down, by contrast, takes a single move.",
+			"tags": [
+				"generated",
+				"invariant",
+				"parity",
+				"format-impossibility",
+				"puzzle"
+			]
+		},
+		{
+			"id": "gen-logic-156",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "Question: *Did Dana attend the meeting?*\n\n(1) If Dana attended, then Eli attended.\n(2) Eli did not attend.\n\nWhich statements are enough to settle the question?",
+			"choices": [
+				"(1) alone is enough",
+				"(2) alone is enough",
+				"Both together are enough, but neither alone",
+				"Even both together are not enough"
+			],
+			"answer": "Both together are enough, but neither alone",
+			"explanation": "(1) alone leaves Dana open; (2) alone says nothing about Dana. Together they give modus tollens: Dana did not attend. The question is settled — a definite 'no' is still a definite answer.",
+			"tags": [
+				"generated",
+				"data-sufficiency",
+				"format-data-sufficiency",
+				"conditionals",
+				"modus-tollens"
+			]
+		},
+		{
+			"id": "gen-logic-157",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "Three perfect logicians walk into a bar. The bartender asks: \"Does everyone want a beer?\" The first says \"I don't know.\" The second says \"I don't know.\" The third says \"Yes.\" What do we learn about the first two?",
+			"choices": [
+				"Both want a beer — anyone who didn't would have answered \"No\"",
+				"Neither wants a beer",
+				"Exactly one of them wants a beer",
+				"Nothing — \"I don't know\" carries no information"
+			],
+			"answer": "Both want a beer — anyone who didn't would have answered \"No\"",
+			"explanation": "A logician who did not want a beer would know that not everyone does, and say \"No\". Saying \"I don't know\" therefore reveals \"I want one, but I can't speak for the others\" — which is what lets the third answer \"Yes\".",
+			"tags": [
+				"generated",
+				"common-knowledge",
+				"deduction",
+				"format-inference-from-silence",
+				"classic"
+			]
+		},
+		{
+			"id": "gen-logic-158",
+			"domain": "logic",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "A jeweller has four pieces of chain, each made of 3 closed links. She wants to join them into a single closed loop of 12 links. What is the smallest number of links she must cut open (and then re-close)?",
+			"answer": "3",
+			"accepted": [
+				"3",
+				"three"
+			],
+			"explanation": "Don't open one link per piece (that takes 4). Instead cut open all three links of one piece and use them as connectors between the other three pieces, closing the ring.",
+			"tags": [
+				"generated",
+				"optimization",
+				"lateral",
+				"format-minimum-moves",
+				"classic"
+			]
+		},
+		{
+			"id": "gen-logic-159",
+			"domain": "logic",
+			"type": "input",
+			"difficulty": 4,
+			"prompt": "Crack the 3-digit code from these clues:\n\n- **6 8 2** — one digit is correct and in the right place\n- **6 1 4** — one digit is correct but in the wrong place\n- **2 0 6** — two digits are correct but both in the wrong place\n- **7 3 8** — nothing is correct\n- **7 8 0** — one digit is correct but in the wrong place\n\nWhat is the code?",
+			"answer": "042",
+			"accepted": [
+				"042",
+				"0 4 2",
+				"0-4-2"
+			],
+			"explanation": "Clue 4 kills 7, 3, 8, so clue 5 says 0 is in the code but not last. If 6 were in the code, clues 1 and 2 would put it both in and not in first place — so 6 is out. Then clue 1 fixes 2 in last place, clue 3 puts 0 first (not second), and clue 2 gives 4 in the middle.",
+			"tags": [
+				"generated",
+				"code-breaking",
+				"format-code-breaking",
+				"deduction",
+				"constraint-puzzle"
+			]
+		},
+		{
+			"id": "gen-logic-160",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "A stairway light is wired to two switches, one at the bottom and one at the top: flipping either switch always toggles the light. With both switches down, the light is off. Let $A$ = \"bottom switch is up\" and $B$ = \"top switch is up\". The light is on exactly when…",
+			"choices": [
+				"$A$ AND $B$",
+				"$A$ OR $B$",
+				"$A$ XOR $B$",
+				"$A$ NAND $B$"
+			],
+			"answer": "$A$ XOR $B$",
+			"explanation": "Off at (down, down), and each flip toggles: so it is on when exactly one switch is up, and off again when both are. That is exclusive-or — the truth table of a two-way switch circuit.",
+			"tags": [
+				"generated",
+				"boolean-algebra",
+				"format-model-as-gate",
+				"propositional"
+			]
+		}
+	]
+}

@@ -1,0 +1,143 @@
+{
+	"pack": "gen-math-20261207",
+	"exercises": [
+		{
+			"id": "gen-math-212",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 1,
+			"prompt": "Percentages commute: $a\\%$ of $b$ is the same as $b\\%$ of $a$. Use that to work out $8\\%$ of $50$ in your head.",
+			"answer": "4",
+			"accepted": [
+				"4",
+				"4.0"
+			],
+			"explanation": "$8\\%$ of $50$ equals $50\\%$ of $8$, which is just half of 8. Both are $\\frac{8 \\times 50}{100}$.",
+			"tags": [
+				"generated",
+				"mental-math",
+				"arithmetic-trick",
+				"format-shortcut"
+			]
+		},
+		{
+			"id": "gen-math-213",
+			"domain": "math",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "Exactly one of these sets of three lengths can NOT be the sides of a triangle. Which one?",
+			"choices": [
+				"3, 4, 5",
+				"5, 5, 9",
+				"2, 3, 6",
+				"7, 10, 16"
+			],
+			"answer": "2, 3, 6",
+			"explanation": "A triangle needs its two shorter sides to add up to more than the longest. $2 + 3 = 5 < 6$, so those sticks can't close up. The others pass: $3+4>5$, $5+5>9$, $7+10>16$.",
+			"tags": [
+				"generated",
+				"geometry",
+				"recreational",
+				"format-which-one",
+				"triangle-inequality"
+			]
+		},
+		{
+			"id": "gen-math-214",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 2,
+			"prompt": "A clock strikes once at 1 o'clock, twice at 2 o'clock, and so on up to twelve times at 12 o'clock (and never on the half-hours). How many times does it strike in total over one 12-hour cycle?",
+			"answer": "78",
+			"accepted": [
+				"78",
+				"78 times"
+			],
+			"explanation": "$1 + 2 + \\dots + 12 = \\frac{12 \\times 13}{2} = 78$. Pair the ends: $1+12$, $2+11$, … gives six pairs of 13.",
+			"tags": [
+				"generated",
+				"recreational",
+				"word-problem",
+				"format-word-problem",
+				"series"
+			]
+		},
+		{
+			"id": "gen-math-215",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 2,
+			"prompt": "Given that $37 \\times 3 = 111$, work out $37 \\times 27$ in your head.",
+			"answer": "999",
+			"explanation": "$27 = 3 \\times 9$, so $37 \\times 27 = 111 \\times 9 = 999$. Every multiple of 3 times 37 is a repdigit up to $37 \\times 27$.",
+			"tags": [
+				"generated",
+				"mental-math",
+				"arithmetic-trick",
+				"format-shortcut",
+				"recreational"
+			]
+		},
+		{
+			"id": "gen-math-216",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "Three standard dice are stacked in a tower. (On a standard die, opposite faces add up to 7.) You can see that the very top face shows a 3. What is the sum of the five hidden horizontal faces — the bottom of the top die, and the tops and bottoms of the other two?",
+			"answer": "18",
+			"accepted": [
+				"18"
+			],
+			"explanation": "The top and bottom of each die add up to 7, so the six horizontal faces total $21$. Remove the visible 3 and $18$ is left — no need to know which numbers are where.",
+			"tags": [
+				"generated",
+				"recreational",
+				"aha",
+				"format-insight",
+				"dice"
+			]
+		},
+		{
+			"id": "gen-math-217",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "A two-digit number is equal to exactly twice the product of its digits. What is the number?",
+			"answer": "36",
+			"accepted": [
+				"36"
+			],
+			"explanation": "$10a + b = 2ab$ gives $b = \\frac{10a}{2a-1}$, which is a whole digit only for $a = 3$, $b = 6$: indeed $2 \\times 3 \\times 6 = 36$.",
+			"tags": [
+				"generated",
+				"recreational",
+				"number-theory",
+				"format-digit-puzzle",
+				"algebra"
+			]
+		},
+		{
+			"id": "gen-math-218",
+			"domain": "math",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "A sheet of paper has a special property: cut it in half across its long side and each half has exactly the same proportions as the original sheet. What is the ratio of its long side to its short side?",
+			"choices": [
+				"$\\frac{3}{2}$",
+				"$\\sqrt{2}$",
+				"$\\frac{1+\\sqrt{5}}{2}$",
+				"$2$"
+			],
+			"answer": "$\\sqrt{2}$",
+			"explanation": "If the sides are $L$ and $W$, the half-sheet has sides $W$ and $L/2$. Same shape means $\\frac{L}{W} = \\frac{W}{L/2}$, so $L^2 = 2W^2$. This is exactly how A4, A3, … paper is defined.",
+			"tags": [
+				"generated",
+				"geometry",
+				"recreational",
+				"aha",
+				"format-insight",
+				"ratios"
+			]
+		}
+	]
+}
