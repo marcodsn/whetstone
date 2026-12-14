@@ -1,0 +1,136 @@
+{
+	"pack": "gen-code-20261214",
+	"exercises": [
+		{
+			"id": "gen-code-151",
+			"domain": "code",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "`initials` is meant to return a person's initials in upper case, e.g. `initials(\"ada lovelace\")` → `\"AL\"`. For which of these inputs does it raise an exception?",
+			"code": {
+				"lang": "python",
+				"src": "def initials(name):\n    return \"\".join(w[0] for w in name.split(\" \")).upper()"
+			},
+			"choices": [
+				"`\"grace brewster hopper\"`",
+				"`\"Ada  Lovelace\"` (two spaces between the names)",
+				"`\"x\"`",
+				"`\"ALAN TURING\"`"
+			],
+			"answer": "`\"Ada  Lovelace\"` (two spaces between the names)",
+			"explanation": "`split(\" \")` with an explicit separator keeps empty strings between consecutive spaces, so the double space yields `['Ada', '', 'Lovelace']`, and `''[0]` raises `IndexError`. Plain `split()` with no argument collapses runs of whitespace and avoids this.",
+			"tags": [
+				"generated",
+				"python",
+				"find-the-input",
+				"strings",
+				"edge-case"
+			]
+		},
+		{
+			"id": "gen-code-152",
+			"domain": "code",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "`ceil_div` should return $\\lceil a / b \\rceil$ for small positive `int`s `a` and `b` (e.g. `ceil_div(7, 2) == 4`, `ceil_div(6, 3) == 2`). Which expression belongs in the blank?",
+			"code": {
+				"lang": "c",
+				"src": "int ceil_div(int a, int b) {\n    return ____;\n}"
+			},
+			"choices": [
+				"`a / b + 1`",
+				"`(a + b) / b`",
+				"`-(-a / b)`",
+				"`(a + b - 1) / b`"
+			],
+			"answer": "`(a + b - 1) / b`",
+			"explanation": "Adding `b - 1` before truncating division bumps any non-zero remainder up to the next multiple. `a / b + 1` and `(a + b) / b` overshoot when `b` divides `a`. `-(-a / b)` is the Python ceiling trick, but C's `/` truncates toward zero (`-7 / 2 == -3`), so it just returns `a / b`.",
+			"tags": [
+				"generated",
+				"c",
+				"fill-in-the-blank",
+				"integer-division",
+				"math"
+			]
+		},
+		{
+			"id": "gen-code-153",
+			"domain": "code",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "`a` and `b` refer to the same list, as set up in the snippet. Three of these statements leave `b` as `[1, 2, 3]`. Which one changes `b`?",
+			"code": {
+				"lang": "python",
+				"src": "a = [1, 2, 3]\nb = a\n# one of the statements goes here"
+			},
+			"choices": [
+				"`a = a + [4]`",
+				"`a += [4]`",
+				"`a = [*a, 4]`",
+				"`a = a[:] + [4]`"
+			],
+			"answer": "`a += [4]`",
+			"explanation": "For lists, `+=` calls `__iadd__`, which extends the existing list in place, so every alias sees the change. The other three build a new list and rebind only the name `a`.",
+			"tags": [
+				"generated",
+				"python",
+				"equivalence",
+				"aliasing",
+				"mutation",
+				"operators"
+			]
+		},
+		{
+			"id": "gen-code-154",
+			"domain": "code",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "What is the time complexity of `count(xs, target)` as a function of `n = len(xs)`?",
+			"code": {
+				"lang": "python",
+				"src": "def count(xs, target):\n    if not xs:\n        return 0\n    return (xs[0] == target) + count(xs[1:], target)"
+			},
+			"choices": [
+				"$O(n)$",
+				"$O(n \\log n)$",
+				"$O(n^2)$",
+				"$O(2^n)$"
+			],
+			"answer": "$O(n^2)$",
+			"explanation": "There are $n$ recursive calls, but each `xs[1:]` copies the rest of the list, costing $n-1, n-2, \\dots$ element copies — about $n^2/2$ in total. Passing an index instead of slicing makes it $O(n)$.",
+			"tags": [
+				"generated",
+				"python",
+				"complexity",
+				"recursion",
+				"slicing"
+			]
+		},
+		{
+			"id": "gen-code-155",
+			"domain": "code",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "`same` is meant to return 1 when the two strings are equal and 0 otherwise. What is wrong with it?",
+			"code": {
+				"lang": "c",
+				"src": "#include <string.h>\n\nint same(const char *a, const char *b) {\n    if (strcmp(a, b))\n        return 1;\n    return 0;\n}"
+			},
+			"choices": [
+				"`strcmp` returns 0 for equal strings, so the result is inverted",
+				"It compares the pointer addresses, not the characters",
+				"It only compares the first character of each string",
+				"Nothing — it works as intended"
+			],
+			"answer": "`strcmp` returns 0 for equal strings, so the result is inverted",
+			"explanation": "`strcmp` returns 0 when the strings match and a non-zero value (negative or positive) when they differ. Used directly as a condition, it is true for *different* strings. Write `if (strcmp(a, b) == 0)`.",
+			"tags": [
+				"generated",
+				"c",
+				"spot-the-bug",
+				"strings",
+				"stdlib"
+			]
+		}
+	]
+}

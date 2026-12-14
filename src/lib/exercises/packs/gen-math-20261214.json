@@ -1,0 +1,151 @@
+{
+	"pack": "gen-math-20261214",
+	"exercises": [
+		{
+			"id": "gen-math-219",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 1,
+			"prompt": "You write out every whole number from 1 to 15 (1, 2, 3, …, 15). How many digits do you write in total?",
+			"answer": "21",
+			"accepted": [
+				"21",
+				"twenty-one",
+				"twenty one"
+			],
+			"explanation": "The nine one-digit numbers 1–9 use 9 digits; the six two-digit numbers 10–15 use 12. Total 9 + 12 = 21. The trap is to answer 15 (one digit per number).",
+			"tags": [
+				"generated",
+				"recreational",
+				"counting",
+				"arithmetic"
+			]
+		},
+		{
+			"id": "gen-math-220",
+			"domain": "math",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "You double the diameter of a ball. By what factor does its volume grow?",
+			"choices": [
+				"2 times",
+				"4 times",
+				"6 times",
+				"8 times"
+			],
+			"answer": "8 times",
+			"explanation": "Volume scales with the cube of length, so doubling every dimension multiplies volume by $2^3 = 8$. Surface area, by contrast, grows by $2^2 = 4$.",
+			"tags": [
+				"generated",
+				"recreational",
+				"geometry",
+				"scaling"
+			]
+		},
+		{
+			"id": "gen-math-221",
+			"domain": "math",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "Which length of time is equal to $10!$ seconds ($10! = 10 \\times 9 \\times \\dots \\times 1$)?",
+			"choices": [
+				"About 6 days",
+				"Exactly 6 weeks",
+				"About 6 months",
+				"About 6 years"
+			],
+			"answer": "Exactly 6 weeks",
+			"explanation": "$10! = 3{,}628{,}800$, and 6 weeks is $6 \\times 7 \\times 24 \\times 60 \\times 60 = 3{,}628{,}800$ seconds. No multiplying needed: $3600 = 10 \\cdot 9 \\cdot 5 \\cdot 4 \\cdot 2$ and $24 = 8 \\cdot 3$, so the factors of $10!$ regroup exactly as $6 \\cdot 7 \\cdot 24 \\cdot 3600$.",
+			"tags": [
+				"generated",
+				"recreational",
+				"aha",
+				"factorials",
+				"arithmetic-trick"
+			]
+		},
+		{
+			"id": "gen-math-222",
+			"domain": "math",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "A cyclist rides 1 km up a hill at 30 km/h, then turns around and rides the same 1 km back down. How fast must she ride down for her average speed over the whole 2 km round trip to be 60 km/h?",
+			"choices": [
+				"90 km/h",
+				"120 km/h",
+				"180 km/h",
+				"Impossible — no finite speed is enough"
+			],
+			"answer": "Impossible — no finite speed is enough",
+			"explanation": "Averaging 60 km/h over 2 km means finishing in 2 minutes. But the climb alone at 30 km/h already took 2 minutes, leaving zero time for the descent. Averages of speeds weight each leg by time, not by distance.",
+			"tags": [
+				"generated",
+				"recreational",
+				"rates",
+				"trick",
+				"word-problem"
+			]
+		},
+		{
+			"id": "gen-math-223",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 2,
+			"prompt": "Compute in your head: $100 - 99 + 98 - 97 + 96 - 95 + \\dots + 4 - 3 + 2 - 1$",
+			"answer": "50",
+			"accepted": [
+				"50",
+				"fifty"
+			],
+			"explanation": "Pair the terms: $(100-99) + (98-97) + \\dots + (2-1)$. Each pair is 1, and there are 50 pairs, so the total is 50.",
+			"tags": [
+				"generated",
+				"recreational",
+				"mental-math",
+				"series",
+				"aha"
+			]
+		},
+		{
+			"id": "gen-math-224",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "Ana and Ben each roll a fair ten-sided die numbered 1 to 10. What is the probability that Ana's number is strictly greater than Ben's? Give it as a fraction.",
+			"answer": "9/20",
+			"accepted": [
+				"9/20",
+				"0.45",
+				"45%",
+				".45"
+			],
+			"explanation": "They tie with probability $1/10$. By symmetry, the remaining $9/10$ splits evenly between \"Ana higher\" and \"Ben higher\", giving $9/20$. The tempting answer 1/2 forgets ties.",
+			"tags": [
+				"generated",
+				"recreational",
+				"probability",
+				"symmetry"
+			]
+		},
+		{
+			"id": "gen-math-225",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "Ten people sit around a round table. Each person shakes hands with everyone at the table except the two people sitting directly next to them. How many handshakes happen in total?",
+			"answer": "35",
+			"accepted": [
+				"35",
+				"thirty-five",
+				"thirty five"
+			],
+			"explanation": "Each person shakes $10 - 1 - 2 = 7$ hands, giving $10 \\times 7 = 70$ hand-endings; each handshake has two ends, so $70 / 2 = 35$. Equivalently, all $\\binom{10}{2} = 45$ pairs minus the 10 neighbouring pairs.",
+			"tags": [
+				"generated",
+				"recreational",
+				"counting",
+				"combinatorics"
+			]
+		}
+	]
+}

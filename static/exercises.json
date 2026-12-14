@@ -4185,6 +4185,137 @@
 		]
 	},
 	{
+		"id": "gen-code-151",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "`initials` is meant to return a person's initials in upper case, e.g. `initials(\"ada lovelace\")` → `\"AL\"`. For which of these inputs does it raise an exception?",
+		"code": {
+			"lang": "python",
+			"src": "def initials(name):\n    return \"\".join(w[0] for w in name.split(\" \")).upper()"
+		},
+		"choices": [
+			"`\"grace brewster hopper\"`",
+			"`\"Ada  Lovelace\"` (two spaces between the names)",
+			"`\"x\"`",
+			"`\"ALAN TURING\"`"
+		],
+		"answer": "`\"Ada  Lovelace\"` (two spaces between the names)",
+		"explanation": "`split(\" \")` with an explicit separator keeps empty strings between consecutive spaces, so the double space yields `['Ada', '', 'Lovelace']`, and `''[0]` raises `IndexError`. Plain `split()` with no argument collapses runs of whitespace and avoids this.",
+		"tags": [
+			"generated",
+			"python",
+			"find-the-input",
+			"strings",
+			"edge-case"
+		]
+	},
+	{
+		"id": "gen-code-152",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "`ceil_div` should return $\\lceil a / b \\rceil$ for small positive `int`s `a` and `b` (e.g. `ceil_div(7, 2) == 4`, `ceil_div(6, 3) == 2`). Which expression belongs in the blank?",
+		"code": {
+			"lang": "c",
+			"src": "int ceil_div(int a, int b) {\n    return ____;\n}"
+		},
+		"choices": [
+			"`a / b + 1`",
+			"`(a + b) / b`",
+			"`-(-a / b)`",
+			"`(a + b - 1) / b`"
+		],
+		"answer": "`(a + b - 1) / b`",
+		"explanation": "Adding `b - 1` before truncating division bumps any non-zero remainder up to the next multiple. `a / b + 1` and `(a + b) / b` overshoot when `b` divides `a`. `-(-a / b)` is the Python ceiling trick, but C's `/` truncates toward zero (`-7 / 2 == -3`), so it just returns `a / b`.",
+		"tags": [
+			"generated",
+			"c",
+			"fill-in-the-blank",
+			"integer-division",
+			"math"
+		]
+	},
+	{
+		"id": "gen-code-153",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "`a` and `b` refer to the same list, as set up in the snippet. Three of these statements leave `b` as `[1, 2, 3]`. Which one changes `b`?",
+		"code": {
+			"lang": "python",
+			"src": "a = [1, 2, 3]\nb = a\n# one of the statements goes here"
+		},
+		"choices": [
+			"`a = a + [4]`",
+			"`a += [4]`",
+			"`a = [*a, 4]`",
+			"`a = a[:] + [4]`"
+		],
+		"answer": "`a += [4]`",
+		"explanation": "For lists, `+=` calls `__iadd__`, which extends the existing list in place, so every alias sees the change. The other three build a new list and rebind only the name `a`.",
+		"tags": [
+			"generated",
+			"python",
+			"equivalence",
+			"aliasing",
+			"mutation",
+			"operators"
+		]
+	},
+	{
+		"id": "gen-code-154",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "What is the time complexity of `count(xs, target)` as a function of `n = len(xs)`?",
+		"code": {
+			"lang": "python",
+			"src": "def count(xs, target):\n    if not xs:\n        return 0\n    return (xs[0] == target) + count(xs[1:], target)"
+		},
+		"choices": [
+			"$O(n)$",
+			"$O(n \\log n)$",
+			"$O(n^2)$",
+			"$O(2^n)$"
+		],
+		"answer": "$O(n^2)$",
+		"explanation": "There are $n$ recursive calls, but each `xs[1:]` copies the rest of the list, costing $n-1, n-2, \\dots$ element copies — about $n^2/2$ in total. Passing an index instead of slicing makes it $O(n)$.",
+		"tags": [
+			"generated",
+			"python",
+			"complexity",
+			"recursion",
+			"slicing"
+		]
+	},
+	{
+		"id": "gen-code-155",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "`same` is meant to return 1 when the two strings are equal and 0 otherwise. What is wrong with it?",
+		"code": {
+			"lang": "c",
+			"src": "#include <string.h>\n\nint same(const char *a, const char *b) {\n    if (strcmp(a, b))\n        return 1;\n    return 0;\n}"
+		},
+		"choices": [
+			"`strcmp` returns 0 for equal strings, so the result is inverted",
+			"It compares the pointer addresses, not the characters",
+			"It only compares the first character of each string",
+			"Nothing — it works as intended"
+		],
+		"answer": "`strcmp` returns 0 for equal strings, so the result is inverted",
+		"explanation": "`strcmp` returns 0 when the strings match and a non-zero value (negative or positive) when they differ. Used directly as a condition, it is true for *different* strings. Write `if (strcmp(a, b) == 0)`.",
+		"tags": [
+			"generated",
+			"c",
+			"spot-the-bug",
+			"strings",
+			"stdlib"
+		]
+	},
+	{
 		"domain": "general",
 		"type": "self",
 		"difficulty": 3,
@@ -8847,6 +8978,214 @@
 		]
 	},
 	{
+		"id": "gen-general-238",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "A typical bedroom is about 4 m × 5 m with a 2.5 m ceiling. Roughly how much does all the air inside it weigh?",
+		"choices": [
+			"About 60 grams — like a handful of coins",
+			"About 6 kg — like a bowling ball",
+			"About 60 kg — roughly the weight of an adult",
+			"About 600 kg — like a small car"
+		],
+		"answer": "About 60 kg — roughly the weight of an adult",
+		"explanation": "The room holds 50 m³ of air, and air at room conditions weighs about 1.2 kg per cubic metre, so 50 × 1.2 ≈ 60 kg. We don't feel it because we're immersed in it, with equal pressure on every side.",
+		"tags": [
+			"generated",
+			"estimation",
+			"physics",
+			"scale",
+			"surprising"
+		]
+	},
+	{
+		"id": "gen-general-239",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 4,
+		"prompt": "A 30-storey building has a single elevator that runs nonstop up and down between the ground floor and the top floor, pausing briefly at every floor on the way. You live on the 2nd floor and press the call button at a random moment. When the elevator arrives, which is it more likely to be doing?",
+		"choices": [
+			"Going up — far more often than going down",
+			"Going down — far more often than going up",
+			"Up and down are exactly equally likely",
+			"It depends on how fast the elevator moves"
+		],
+		"answer": "Going down — far more often than going up",
+		"explanation": "This is the Gamow–Stern elevator paradox. Almost all of the elevator's route lies above the 2nd floor, so at a random moment it is most likely somewhere above you, and the first time it reaches you it is on its way down. Only when it happens to be in the short stretch below you does it arrive going up.",
+		"tags": [
+			"generated",
+			"probability-intuition",
+			"paradox",
+			"inspection-paradox",
+			"aha"
+		]
+	},
+	{
+		"id": "gen-general-240",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "The turkey, the bird eaten at Thanksgiving, is native to which part of the world?",
+		"choices": [
+			"Turkey and the eastern Mediterranean",
+			"North America",
+			"Central Africa",
+			"India"
+		],
+		"answer": "North America",
+		"explanation": "The wild turkey is native to North America, and the Aztecs had domesticated it long before Europeans arrived. The English name likely comes from confusion with guineafowl, which reached Europe through Ottoman (\"Turkish\") traders.",
+		"tags": [
+			"generated",
+			"trivia",
+			"naming-trap",
+			"biology",
+			"history"
+		]
+	},
+	{
+		"id": "gen-general-241",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "Which existed first: the Japanese company Nintendo, or the end of the Ottoman Empire?",
+		"choices": [
+			"The end of the Ottoman Empire — by about 30 years",
+			"The end of the Ottoman Empire — by about 60 years",
+			"Nintendo — it was founded more than 30 years before the Ottoman Empire ended",
+			"They happened in the same year"
+		],
+		"answer": "Nintendo — it was founded more than 30 years before the Ottoman Empire ended",
+		"explanation": "Nintendo was founded in Kyoto in 1889 as a maker of hanafuda playing cards. The Ottoman sultanate was abolished in 1922, so the video-game company's ancestor sold cards to customers for over three decades while the empire still existed.",
+		"tags": [
+			"generated",
+			"trivia",
+			"history",
+			"timeline",
+			"surprising"
+		]
+	},
+	{
+		"id": "gen-general-242",
+		"domain": "general",
+		"type": "input",
+		"difficulty": 2,
+		"prompt": "Riddle: I'm a word with just three letters. Add two letters to the end, and fewer there will be. What word am I?",
+		"answer": "few",
+		"accepted": [
+			"few",
+			"Few",
+			"FEW"
+		],
+		"explanation": "Add \"er\" to FEW and you get FEWER — the riddle's answer is hiding in its last line.",
+		"tags": [
+			"generated",
+			"riddle",
+			"wordplay"
+		]
+	},
+	{
+		"id": "gen-general-243",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "You arrive in a small town that has exactly two barbers, each with his own shop. The first barber's shop is spotless and his own hair is perfectly cut. The second barber's shop is messy and his own haircut is terrible. Assuming neither barber cuts his own hair, which one should you go to for a good haircut?",
+		"choices": [
+			"The first barber, with the perfect haircut",
+			"The second barber, with the terrible haircut",
+			"Either — their own hair tells you nothing",
+			"Neither — you can't decide without seeing a customer"
+		],
+		"answer": "The second barber, with the terrible haircut",
+		"explanation": "In a town with only two barbers, each must cut the other's hair. The scruffy barber's bad haircut was given by the neat one, and the neat barber's great haircut was given by the scruffy one — so the scruffy one is the better barber.",
+		"tags": [
+			"generated",
+			"lateral",
+			"aha",
+			"logic-puzzle"
+		]
+	},
+	{
+		"id": "gen-general-244",
+		"domain": "general",
+		"type": "self",
+		"difficulty": 3,
+		"prompt": "You have a straight-sided cylindrical glass of water that looks roughly half full. With no ruler, no other containers and no markings, how can you tell whether it is exactly half full, more, or less? Work it out, then reveal and compare.",
+		"answer": "Tilt the glass slowly until the water just reaches the rim. If the water surface then exactly touches the top edge of the base on the opposite side (the bottom edge just peeks out), the glass is exactly half full. If some of the base is still covered, it is more than half full; if you can see part of the base uncovered, it is less than half full.",
+		"explanation": "A plane through the rim on one side and the edge of the base on the other cuts a cylinder into two congruent halves, so the water fills exactly half the volume at that point.",
+		"tags": [
+			"generated",
+			"aha",
+			"geometry",
+			"puzzle",
+			"spatial"
+		]
+	},
+	{
+		"id": "gen-general-245",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "You stand in downtown Detroit, Michigan, USA, and travel due south in a straight line. Which country do you enter first after leaving the United States?",
+		"choices": [
+			"Mexico",
+			"Canada",
+			"Cuba",
+			"None — you only reach the Gulf of Mexico"
+		],
+		"answer": "Canada",
+		"explanation": "Detroit sits on the north bank of the Detroit River, and the Canadian city of Windsor, Ontario, lies directly across it to the south. It is one of the few places where Canada is due south of the US.",
+		"tags": [
+			"generated",
+			"trivia",
+			"geography",
+			"surprising"
+		]
+	},
+	{
+		"id": "gen-general-246",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "You roll a fair six-sided die six times. What is the probability that at least one of the rolls is a 6?",
+		"choices": [
+			"100%",
+			"About 83%",
+			"About 67%",
+			"About 50%"
+		],
+		"answer": "About 67%",
+		"explanation": "The chance of no 6 in six rolls is $(5/6)^6 \\approx 0.335$, so at least one 6 has probability about 66.5%. The intuitive \"one in six, six times, so certain\" adds probabilities that overlap.",
+		"tags": [
+			"generated",
+			"probability-intuition",
+			"probability",
+			"dice"
+		]
+	},
+	{
+		"id": "gen-general-247",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "You may have heard that the bacteria living in and on your body outnumber your own human cells about 10 to 1. What do current scientific estimates (Sender, Fuchs & Milo, 2016) actually say?",
+		"choices": [
+			"Bacteria outnumber human cells about 100 to 1",
+			"Bacteria outnumber human cells about 10 to 1",
+			"They are about equal — roughly 1 to 1",
+			"Human cells outnumber bacteria about 10 to 1"
+		],
+		"answer": "They are about equal — roughly 1 to 1",
+		"explanation": "The 10:1 figure came from a rough 1970s back-of-envelope estimate. Careful recounting gives about 38 trillion bacteria versus about 30 trillion human cells (most of them red blood cells), a ratio near 1:1 that can shift with a single bowel movement.",
+		"tags": [
+			"generated",
+			"myth-busting",
+			"biology",
+			"trivia",
+			"scale"
+		]
+	},
+	{
 		"domain": "latex",
 		"type": "choice",
 		"difficulty": 2,
@@ -10183,6 +10522,67 @@
 			"text-mode",
 			"gotcha",
 			"comments"
+		]
+	},
+	{
+		"id": "gen-latex-073",
+		"domain": "latex",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "What does the source `$\\sqrt[3]{x}$` render as?",
+		"choices": [
+			"$\\sqrt{3x}$",
+			"$3\\sqrt{x}$",
+			"$\\sqrt[3]{x}$",
+			"$\\sqrt{x}^{3}$"
+		],
+		"answer": "$\\sqrt[3]{x}$",
+		"explanation": "The optional argument in square brackets sets the index of the root, so `\\sqrt[3]{x}` is the cube root of $x$ and `\\sqrt[n]{x}` the $n$th root.",
+		"tags": [
+			"generated",
+			"render-prediction",
+			"roots",
+			"commands"
+		]
+	},
+	{
+		"id": "gen-latex-074",
+		"domain": "latex",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "A student wants a 2×2 matrix and writes `\\begin{pmatrix} 1 & 2 \\ 3 & 4 \\end{pmatrix}`. What comes out?",
+		"choices": [
+			"The intended 2×2 matrix",
+			"A single row: `\\ ` is just a space, so `2 \\ 3` becomes one cell — rows must be separated by `\\\\`",
+			"A compile error: `pmatrix` requires `\\left(` and `\\right)`",
+			"A single column with the four numbers stacked"
+		],
+		"answer": "A single row: `\\ ` is just a space, so `2 \\ 3` becomes one cell — rows must be separated by `\\\\`",
+		"explanation": "A backslash followed by a space is a control space, not a line break. With no `\\\\`, everything stays on one row: three cells `1`, `2 3` and `4`. Writing `1 & 2 \\\\ 3 & 4` gives the intended 2×2 matrix.",
+		"tags": [
+			"generated",
+			"spot-the-bug",
+			"matrices",
+			"environments",
+			"gotcha"
+		]
+	},
+	{
+		"id": "gen-latex-075",
+		"domain": "latex",
+		"type": "input",
+		"difficulty": 2,
+		"prompt": "What command produces the circled plus $\\oplus$, used for direct sums and XOR (as in $A \\oplus B$)?",
+		"answer": "\\oplus",
+		"accepted": [
+			"\\oplus",
+			"oplus"
+		],
+		"explanation": "`\\oplus` is a binary operator with proper spacing; its relatives are `\\otimes` ($\\otimes$), `\\ominus` ($\\ominus$) and `\\odot` ($\\odot$).",
+		"tags": [
+			"generated",
+			"symbols",
+			"operators"
 		]
 	},
 	{
@@ -13247,6 +13647,129 @@
 			"boolean-algebra",
 			"format-model-as-gate",
 			"propositional"
+		]
+	},
+	{
+		"id": "gen-logic-161",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 1,
+		"prompt": "No vrills are snoots. Which conclusion necessarily follows?",
+		"choices": [
+			"No snoots are vrills",
+			"Some snoots are vrills",
+			"All snoots are non-snoots",
+			"Nothing at all follows about snoots"
+		],
+		"answer": "No snoots are vrills",
+		"explanation": "A universal negative can be flipped: if the two groups share no members, neither contains any of the other. (This conversion does NOT work for \"All A are B\".)",
+		"tags": [
+			"generated",
+			"syllogism",
+			"quantifiers",
+			"conversion"
+		]
+	},
+	{
+		"id": "gen-logic-162",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "A paper cube net is laid out like a cross: a vertical column of four squares labelled, from top to bottom, A, B, C, D, plus a square E attached to the left side of B and a square F attached to the right side of B. When it is folded into a cube, which face ends up opposite face A?",
+		"choices": [
+			"B",
+			"C",
+			"D",
+			"E"
+		],
+		"answer": "C",
+		"explanation": "Fold with B as the base: A, C, E and F rise up as the four walls and D folds over as the lid. A and C sit on opposite sides of B, so they face each other; E faces F and B faces D.",
+		"tags": [
+			"generated",
+			"spatial",
+			"visualization",
+			"cube-net"
+		]
+	},
+	{
+		"id": "gen-logic-163",
+		"domain": "logic",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "In an office, 60% of the staff drink coffee and 70% drink tea. What is the smallest possible percentage of staff who drink both? (Give a number.)",
+		"answer": "30",
+		"accepted": [
+			"30",
+			"30%",
+			"30 %",
+			"thirty"
+		],
+		"explanation": "Together the two groups claim 130% of the staff, but there is only 100% to go around, so at least 30% must be counted twice. 30% is achievable: 30% coffee only, 40% tea only, 30% both.",
+		"tags": [
+			"generated",
+			"deduction",
+			"sets",
+			"bounds",
+			"inclusion-exclusion"
+		]
+	},
+	{
+		"id": "gen-logic-164",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "At a conference, more than half of the attendees are engineers, and more than half of the attendees are cyclists. Which statement MUST be true?",
+		"choices": [
+			"Most engineers at the conference are cyclists",
+			"At least one attendee is both an engineer and a cyclist",
+			"At least one cyclist at the conference is not an engineer",
+			"Most attendees are both engineers and cyclists"
+		],
+		"answer": "At least one attendee is both an engineer and a cyclist",
+		"explanation": "If the two groups had no overlap they would together contain more than everyone at the conference, which is impossible. Nothing stronger is guaranteed: with 51% each the overlap could be as small as 2% of attendees, and it could also be everyone.",
+		"tags": [
+			"generated",
+			"deduction",
+			"quantifiers",
+			"pigeonhole",
+			"sets"
+		]
+	},
+	{
+		"id": "gen-logic-165",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 4,
+		"prompt": "Ten coins of assorted values are laid in a row, values face up. Two players alternate turns; on each turn a player takes one coin from either end of the row, until none are left. Can the first player always make sure of collecting at least as much money as the second, whatever the values?",
+		"choices": [
+			"Yes, always — by a parity strategy",
+			"Only if the most valuable coin is at one of the ends",
+			"No — for some rows the second player can always win",
+			"Only if the first player greedily takes the bigger end coin every turn"
+		],
+		"answer": "Yes, always — by a parity strategy",
+		"explanation": "Number the positions 1–10. Add up the odd-position coins and the even-position coins; the first player picks whichever set is larger and takes its end coin (position 1 or 10). After every first-player move, both exposed ends belong to the other set, so the opponent is forced to leave the first player access to the chosen set every time. This trick needs an even number of coins.",
+		"tags": [
+			"generated",
+			"strategy",
+			"game-theory",
+			"parity",
+			"invariant"
+		]
+	},
+	{
+		"id": "gen-logic-166",
+		"domain": "logic",
+		"type": "self",
+		"difficulty": 4,
+		"prompt": "Five points are placed anywhere inside (or on the edge of) a square of side 1. Prove that some two of them are at most $\\frac{\\sqrt{2}}{2}$ apart. Write the argument, then reveal and compare.",
+		"answer": "Divide the square into four smaller squares of side 1/2 by joining the midpoints of opposite sides. Five points in four small squares means, by the pigeonhole principle, two points share a small square (points on a shared edge can be assigned to either). The farthest apart two points in a square of side 1/2 can be is its diagonal, $\\frac{\\sqrt{2}}{2}$, so those two points are at most $\\frac{\\sqrt{2}}{2}$ apart.",
+		"explanation": "The pigeonhole principle turns \"five objects, four boxes\" into a guaranteed pair; the work is choosing boxes whose diameter is exactly the bound you want.",
+		"tags": [
+			"generated",
+			"pigeonhole",
+			"proof",
+			"geometry"
 		]
 	},
 	{
@@ -17362,6 +17885,152 @@
 			"aha",
 			"format-insight",
 			"ratios"
+		]
+	},
+	{
+		"id": "gen-math-219",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 1,
+		"prompt": "You write out every whole number from 1 to 15 (1, 2, 3, …, 15). How many digits do you write in total?",
+		"answer": "21",
+		"accepted": [
+			"21",
+			"twenty-one",
+			"twenty one"
+		],
+		"explanation": "The nine one-digit numbers 1–9 use 9 digits; the six two-digit numbers 10–15 use 12. Total 9 + 12 = 21. The trap is to answer 15 (one digit per number).",
+		"tags": [
+			"generated",
+			"recreational",
+			"counting",
+			"arithmetic"
+		]
+	},
+	{
+		"id": "gen-math-220",
+		"domain": "math",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "You double the diameter of a ball. By what factor does its volume grow?",
+		"choices": [
+			"2 times",
+			"4 times",
+			"6 times",
+			"8 times"
+		],
+		"answer": "8 times",
+		"explanation": "Volume scales with the cube of length, so doubling every dimension multiplies volume by $2^3 = 8$. Surface area, by contrast, grows by $2^2 = 4$.",
+		"tags": [
+			"generated",
+			"recreational",
+			"geometry",
+			"scaling"
+		]
+	},
+	{
+		"id": "gen-math-221",
+		"domain": "math",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "Which length of time is equal to $10!$ seconds ($10! = 10 \\times 9 \\times \\dots \\times 1$)?",
+		"choices": [
+			"About 6 days",
+			"Exactly 6 weeks",
+			"About 6 months",
+			"About 6 years"
+		],
+		"answer": "Exactly 6 weeks",
+		"explanation": "$10! = 3{,}628{,}800$, and 6 weeks is $6 \\times 7 \\times 24 \\times 60 \\times 60 = 3{,}628{,}800$ seconds. No multiplying needed: $3600 = 10 \\cdot 9 \\cdot 5 \\cdot 4 \\cdot 2$ and $24 = 8 \\cdot 3$, so the factors of $10!$ regroup exactly as $6 \\cdot 7 \\cdot 24 \\cdot 3600$.",
+		"tags": [
+			"generated",
+			"recreational",
+			"aha",
+			"factorials",
+			"arithmetic-trick"
+		]
+	},
+	{
+		"id": "gen-math-222",
+		"domain": "math",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "A cyclist rides 1 km up a hill at 30 km/h, then turns around and rides the same 1 km back down. How fast must she ride down for her average speed over the whole 2 km round trip to be 60 km/h?",
+		"choices": [
+			"90 km/h",
+			"120 km/h",
+			"180 km/h",
+			"Impossible — no finite speed is enough"
+		],
+		"answer": "Impossible — no finite speed is enough",
+		"explanation": "Averaging 60 km/h over 2 km means finishing in 2 minutes. But the climb alone at 30 km/h already took 2 minutes, leaving zero time for the descent. Averages of speeds weight each leg by time, not by distance.",
+		"tags": [
+			"generated",
+			"recreational",
+			"rates",
+			"trick",
+			"word-problem"
+		]
+	},
+	{
+		"id": "gen-math-223",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 2,
+		"prompt": "Compute in your head: $100 - 99 + 98 - 97 + 96 - 95 + \\dots + 4 - 3 + 2 - 1$",
+		"answer": "50",
+		"accepted": [
+			"50",
+			"fifty"
+		],
+		"explanation": "Pair the terms: $(100-99) + (98-97) + \\dots + (2-1)$. Each pair is 1, and there are 50 pairs, so the total is 50.",
+		"tags": [
+			"generated",
+			"recreational",
+			"mental-math",
+			"series",
+			"aha"
+		]
+	},
+	{
+		"id": "gen-math-224",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "Ana and Ben each roll a fair ten-sided die numbered 1 to 10. What is the probability that Ana's number is strictly greater than Ben's? Give it as a fraction.",
+		"answer": "9/20",
+		"accepted": [
+			"9/20",
+			"0.45",
+			"45%",
+			".45"
+		],
+		"explanation": "They tie with probability $1/10$. By symmetry, the remaining $9/10$ splits evenly between \"Ana higher\" and \"Ben higher\", giving $9/20$. The tempting answer 1/2 forgets ties.",
+		"tags": [
+			"generated",
+			"recreational",
+			"probability",
+			"symmetry"
+		]
+	},
+	{
+		"id": "gen-math-225",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "Ten people sit around a round table. Each person shakes hands with everyone at the table except the two people sitting directly next to them. How many handshakes happen in total?",
+		"answer": "35",
+		"accepted": [
+			"35",
+			"thirty-five",
+			"thirty five"
+		],
+		"explanation": "Each person shakes $10 - 1 - 2 = 7$ hands, giving $10 \\times 7 = 70$ hand-endings; each handshake has two ends, so $70 / 2 = 35$. Equivalently, all $\\binom{10}{2} = 45$ pairs minus the 10 neighbouring pairs.",
+		"tags": [
+			"generated",
+			"recreational",
+			"counting",
+			"combinatorics"
 		]
 	},
 	{

@@ -1,0 +1,66 @@
+{
+	"pack": "gen-latex-20261214",
+	"exercises": [
+		{
+			"id": "gen-latex-073",
+			"domain": "latex",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "What does the source `$\\sqrt[3]{x}$` render as?",
+			"choices": [
+				"$\\sqrt{3x}$",
+				"$3\\sqrt{x}$",
+				"$\\sqrt[3]{x}$",
+				"$\\sqrt{x}^{3}$"
+			],
+			"answer": "$\\sqrt[3]{x}$",
+			"explanation": "The optional argument in square brackets sets the index of the root, so `\\sqrt[3]{x}` is the cube root of $x$ and `\\sqrt[n]{x}` the $n$th root.",
+			"tags": [
+				"generated",
+				"render-prediction",
+				"roots",
+				"commands"
+			]
+		},
+		{
+			"id": "gen-latex-074",
+			"domain": "latex",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "A student wants a 2×2 matrix and writes `\\begin{pmatrix} 1 & 2 \\ 3 & 4 \\end{pmatrix}`. What comes out?",
+			"choices": [
+				"The intended 2×2 matrix",
+				"A single row: `\\ ` is just a space, so `2 \\ 3` becomes one cell — rows must be separated by `\\\\`",
+				"A compile error: `pmatrix` requires `\\left(` and `\\right)`",
+				"A single column with the four numbers stacked"
+			],
+			"answer": "A single row: `\\ ` is just a space, so `2 \\ 3` becomes one cell — rows must be separated by `\\\\`",
+			"explanation": "A backslash followed by a space is a control space, not a line break. With no `\\\\`, everything stays on one row: three cells `1`, `2 3` and `4`. Writing `1 & 2 \\\\ 3 & 4` gives the intended 2×2 matrix.",
+			"tags": [
+				"generated",
+				"spot-the-bug",
+				"matrices",
+				"environments",
+				"gotcha"
+			]
+		},
+		{
+			"id": "gen-latex-075",
+			"domain": "latex",
+			"type": "input",
+			"difficulty": 2,
+			"prompt": "What command produces the circled plus $\\oplus$, used for direct sums and XOR (as in $A \\oplus B$)?",
+			"answer": "\\oplus",
+			"accepted": [
+				"\\oplus",
+				"oplus"
+			],
+			"explanation": "`\\oplus` is a binary operator with proper spacing; its relatives are `\\otimes` ($\\otimes$), `\\ominus` ($\\ominus$) and `\\odot` ($\\odot$).",
+			"tags": [
+				"generated",
+				"symbols",
+				"operators"
+			]
+		}
+	]
+}

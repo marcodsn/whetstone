@@ -1,0 +1,128 @@
+{
+	"pack": "gen-logic-20261214",
+	"exercises": [
+		{
+			"id": "gen-logic-161",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 1,
+			"prompt": "No vrills are snoots. Which conclusion necessarily follows?",
+			"choices": [
+				"No snoots are vrills",
+				"Some snoots are vrills",
+				"All snoots are non-snoots",
+				"Nothing at all follows about snoots"
+			],
+			"answer": "No snoots are vrills",
+			"explanation": "A universal negative can be flipped: if the two groups share no members, neither contains any of the other. (This conversion does NOT work for \"All A are B\".)",
+			"tags": [
+				"generated",
+				"syllogism",
+				"quantifiers",
+				"conversion"
+			]
+		},
+		{
+			"id": "gen-logic-162",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "A paper cube net is laid out like a cross: a vertical column of four squares labelled, from top to bottom, A, B, C, D, plus a square E attached to the left side of B and a square F attached to the right side of B. When it is folded into a cube, which face ends up opposite face A?",
+			"choices": [
+				"B",
+				"C",
+				"D",
+				"E"
+			],
+			"answer": "C",
+			"explanation": "Fold with B as the base: A, C, E and F rise up as the four walls and D folds over as the lid. A and C sit on opposite sides of B, so they face each other; E faces F and B faces D.",
+			"tags": [
+				"generated",
+				"spatial",
+				"visualization",
+				"cube-net"
+			]
+		},
+		{
+			"id": "gen-logic-163",
+			"domain": "logic",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "In an office, 60% of the staff drink coffee and 70% drink tea. What is the smallest possible percentage of staff who drink both? (Give a number.)",
+			"answer": "30",
+			"accepted": [
+				"30",
+				"30%",
+				"30 %",
+				"thirty"
+			],
+			"explanation": "Together the two groups claim 130% of the staff, but there is only 100% to go around, so at least 30% must be counted twice. 30% is achievable: 30% coffee only, 40% tea only, 30% both.",
+			"tags": [
+				"generated",
+				"deduction",
+				"sets",
+				"bounds",
+				"inclusion-exclusion"
+			]
+		},
+		{
+			"id": "gen-logic-164",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "At a conference, more than half of the attendees are engineers, and more than half of the attendees are cyclists. Which statement MUST be true?",
+			"choices": [
+				"Most engineers at the conference are cyclists",
+				"At least one attendee is both an engineer and a cyclist",
+				"At least one cyclist at the conference is not an engineer",
+				"Most attendees are both engineers and cyclists"
+			],
+			"answer": "At least one attendee is both an engineer and a cyclist",
+			"explanation": "If the two groups had no overlap they would together contain more than everyone at the conference, which is impossible. Nothing stronger is guaranteed: with 51% each the overlap could be as small as 2% of attendees, and it could also be everyone.",
+			"tags": [
+				"generated",
+				"deduction",
+				"quantifiers",
+				"pigeonhole",
+				"sets"
+			]
+		},
+		{
+			"id": "gen-logic-165",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 4,
+			"prompt": "Ten coins of assorted values are laid in a row, values face up. Two players alternate turns; on each turn a player takes one coin from either end of the row, until none are left. Can the first player always make sure of collecting at least as much money as the second, whatever the values?",
+			"choices": [
+				"Yes, always — by a parity strategy",
+				"Only if the most valuable coin is at one of the ends",
+				"No — for some rows the second player can always win",
+				"Only if the first player greedily takes the bigger end coin every turn"
+			],
+			"answer": "Yes, always — by a parity strategy",
+			"explanation": "Number the positions 1–10. Add up the odd-position coins and the even-position coins; the first player picks whichever set is larger and takes its end coin (position 1 or 10). After every first-player move, both exposed ends belong to the other set, so the opponent is forced to leave the first player access to the chosen set every time. This trick needs an even number of coins.",
+			"tags": [
+				"generated",
+				"strategy",
+				"game-theory",
+				"parity",
+				"invariant"
+			]
+		},
+		{
+			"id": "gen-logic-166",
+			"domain": "logic",
+			"type": "self",
+			"difficulty": 4,
+			"prompt": "Five points are placed anywhere inside (or on the edge of) a square of side 1. Prove that some two of them are at most $\\frac{\\sqrt{2}}{2}$ apart. Write the argument, then reveal and compare.",
+			"answer": "Divide the square into four smaller squares of side 1/2 by joining the midpoints of opposite sides. Five points in four small squares means, by the pigeonhole principle, two points share a small square (points on a shared edge can be assigned to either). The farthest apart two points in a square of side 1/2 can be is its diagonal, $\\frac{\\sqrt{2}}{2}$, so those two points are at most $\\frac{\\sqrt{2}}{2}$ apart.",
+			"explanation": "The pigeonhole principle turns \"five objects, four boxes\" into a guaranteed pair; the work is choosing boxes whose diameter is exactly the bound you want.",
+			"tags": [
+				"generated",
+				"pigeonhole",
+				"proof",
+				"geometry"
+			]
+		}
+	]
+}

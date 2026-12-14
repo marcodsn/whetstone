@@ -1,0 +1,213 @@
+{
+	"pack": "gen-general-20261214",
+	"exercises": [
+		{
+			"id": "gen-general-238",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "A typical bedroom is about 4 m × 5 m with a 2.5 m ceiling. Roughly how much does all the air inside it weigh?",
+			"choices": [
+				"About 60 grams — like a handful of coins",
+				"About 6 kg — like a bowling ball",
+				"About 60 kg — roughly the weight of an adult",
+				"About 600 kg — like a small car"
+			],
+			"answer": "About 60 kg — roughly the weight of an adult",
+			"explanation": "The room holds 50 m³ of air, and air at room conditions weighs about 1.2 kg per cubic metre, so 50 × 1.2 ≈ 60 kg. We don't feel it because we're immersed in it, with equal pressure on every side.",
+			"tags": [
+				"generated",
+				"estimation",
+				"physics",
+				"scale",
+				"surprising"
+			]
+		},
+		{
+			"id": "gen-general-239",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 4,
+			"prompt": "A 30-storey building has a single elevator that runs nonstop up and down between the ground floor and the top floor, pausing briefly at every floor on the way. You live on the 2nd floor and press the call button at a random moment. When the elevator arrives, which is it more likely to be doing?",
+			"choices": [
+				"Going up — far more often than going down",
+				"Going down — far more often than going up",
+				"Up and down are exactly equally likely",
+				"It depends on how fast the elevator moves"
+			],
+			"answer": "Going down — far more often than going up",
+			"explanation": "This is the Gamow–Stern elevator paradox. Almost all of the elevator's route lies above the 2nd floor, so at a random moment it is most likely somewhere above you, and the first time it reaches you it is on its way down. Only when it happens to be in the short stretch below you does it arrive going up.",
+			"tags": [
+				"generated",
+				"probability-intuition",
+				"paradox",
+				"inspection-paradox",
+				"aha"
+			]
+		},
+		{
+			"id": "gen-general-240",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "The turkey, the bird eaten at Thanksgiving, is native to which part of the world?",
+			"choices": [
+				"Turkey and the eastern Mediterranean",
+				"North America",
+				"Central Africa",
+				"India"
+			],
+			"answer": "North America",
+			"explanation": "The wild turkey is native to North America, and the Aztecs had domesticated it long before Europeans arrived. The English name likely comes from confusion with guineafowl, which reached Europe through Ottoman (\"Turkish\") traders.",
+			"tags": [
+				"generated",
+				"trivia",
+				"naming-trap",
+				"biology",
+				"history"
+			]
+		},
+		{
+			"id": "gen-general-241",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "Which existed first: the Japanese company Nintendo, or the end of the Ottoman Empire?",
+			"choices": [
+				"The end of the Ottoman Empire — by about 30 years",
+				"The end of the Ottoman Empire — by about 60 years",
+				"Nintendo — it was founded more than 30 years before the Ottoman Empire ended",
+				"They happened in the same year"
+			],
+			"answer": "Nintendo — it was founded more than 30 years before the Ottoman Empire ended",
+			"explanation": "Nintendo was founded in Kyoto in 1889 as a maker of hanafuda playing cards. The Ottoman sultanate was abolished in 1922, so the video-game company's ancestor sold cards to customers for over three decades while the empire still existed.",
+			"tags": [
+				"generated",
+				"trivia",
+				"history",
+				"timeline",
+				"surprising"
+			]
+		},
+		{
+			"id": "gen-general-242",
+			"domain": "general",
+			"type": "input",
+			"difficulty": 2,
+			"prompt": "Riddle: I'm a word with just three letters. Add two letters to the end, and fewer there will be. What word am I?",
+			"answer": "few",
+			"accepted": [
+				"few",
+				"Few",
+				"FEW"
+			],
+			"explanation": "Add \"er\" to FEW and you get FEWER — the riddle's answer is hiding in its last line.",
+			"tags": [
+				"generated",
+				"riddle",
+				"wordplay"
+			]
+		},
+		{
+			"id": "gen-general-243",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "You arrive in a small town that has exactly two barbers, each with his own shop. The first barber's shop is spotless and his own hair is perfectly cut. The second barber's shop is messy and his own haircut is terrible. Assuming neither barber cuts his own hair, which one should you go to for a good haircut?",
+			"choices": [
+				"The first barber, with the perfect haircut",
+				"The second barber, with the terrible haircut",
+				"Either — their own hair tells you nothing",
+				"Neither — you can't decide without seeing a customer"
+			],
+			"answer": "The second barber, with the terrible haircut",
+			"explanation": "In a town with only two barbers, each must cut the other's hair. The scruffy barber's bad haircut was given by the neat one, and the neat barber's great haircut was given by the scruffy one — so the scruffy one is the better barber.",
+			"tags": [
+				"generated",
+				"lateral",
+				"aha",
+				"logic-puzzle"
+			]
+		},
+		{
+			"id": "gen-general-244",
+			"domain": "general",
+			"type": "self",
+			"difficulty": 3,
+			"prompt": "You have a straight-sided cylindrical glass of water that looks roughly half full. With no ruler, no other containers and no markings, how can you tell whether it is exactly half full, more, or less? Work it out, then reveal and compare.",
+			"answer": "Tilt the glass slowly until the water just reaches the rim. If the water surface then exactly touches the top edge of the base on the opposite side (the bottom edge just peeks out), the glass is exactly half full. If some of the base is still covered, it is more than half full; if you can see part of the base uncovered, it is less than half full.",
+			"explanation": "A plane through the rim on one side and the edge of the base on the other cuts a cylinder into two congruent halves, so the water fills exactly half the volume at that point.",
+			"tags": [
+				"generated",
+				"aha",
+				"geometry",
+				"puzzle",
+				"spatial"
+			]
+		},
+		{
+			"id": "gen-general-245",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "You stand in downtown Detroit, Michigan, USA, and travel due south in a straight line. Which country do you enter first after leaving the United States?",
+			"choices": [
+				"Mexico",
+				"Canada",
+				"Cuba",
+				"None — you only reach the Gulf of Mexico"
+			],
+			"answer": "Canada",
+			"explanation": "Detroit sits on the north bank of the Detroit River, and the Canadian city of Windsor, Ontario, lies directly across it to the south. It is one of the few places where Canada is due south of the US.",
+			"tags": [
+				"generated",
+				"trivia",
+				"geography",
+				"surprising"
+			]
+		},
+		{
+			"id": "gen-general-246",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "You roll a fair six-sided die six times. What is the probability that at least one of the rolls is a 6?",
+			"choices": [
+				"100%",
+				"About 83%",
+				"About 67%",
+				"About 50%"
+			],
+			"answer": "About 67%",
+			"explanation": "The chance of no 6 in six rolls is $(5/6)^6 \\approx 0.335$, so at least one 6 has probability about 66.5%. The intuitive \"one in six, six times, so certain\" adds probabilities that overlap.",
+			"tags": [
+				"generated",
+				"probability-intuition",
+				"probability",
+				"dice"
+			]
+		},
+		{
+			"id": "gen-general-247",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "You may have heard that the bacteria living in and on your body outnumber your own human cells about 10 to 1. What do current scientific estimates (Sender, Fuchs & Milo, 2016) actually say?",
+			"choices": [
+				"Bacteria outnumber human cells about 100 to 1",
+				"Bacteria outnumber human cells about 10 to 1",
+				"They are about equal — roughly 1 to 1",
+				"Human cells outnumber bacteria about 10 to 1"
+			],
+			"answer": "They are about equal — roughly 1 to 1",
+			"explanation": "The 10:1 figure came from a rough 1970s back-of-envelope estimate. Careful recounting gives about 38 trillion bacteria versus about 30 trillion human cells (most of them red blood cells), a ratio near 1:1 that can shift with a single bowel movement.",
+			"tags": [
+				"generated",
+				"myth-busting",
+				"biology",
+				"trivia",
+				"scale"
+			]
+		}
+	]
+}
