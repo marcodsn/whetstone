@@ -1,0 +1,131 @@
+{
+	"pack": "gen-logic-20261221",
+	"exercises": [
+		{
+			"id": "gen-logic-167",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 4,
+			"prompt": "Three teams — A, B and C — each played the other two exactly once. The final table shows:\n\n- **A**: won 2, goals scored 4, goals conceded 1\n- **B**: drew 1, lost 1, goals scored 2, goals conceded 3\n- **C**: drew 1, lost 1, goals scored 1, goals conceded 3\n\nWhat was the score of the match between A and B?",
+			"choices": [
+				"A 1–0 B",
+				"A 2–1 B",
+				"A 2–0 B",
+				"A 3–2 B"
+			],
+			"answer": "A 2–1 B",
+			"explanation": "A beat both teams, so B v C was the draw, say $x$–$x$. A conceded 1 in total, made up of B's goals against A ($2 - x$) and C's ($1 - x$): $3 - 2x = 1$, so $x = 1$. B therefore scored 1 against A and conceded $3 - 1 = 2$ to A: A 2–1 B (and A 2–0 C).",
+			"tags": [
+				"generated",
+				"deduction",
+				"constraint-puzzle",
+				"sports",
+				"table-reconstruction"
+			]
+		},
+		{
+			"id": "gen-logic-168",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "\"Mira is a pilot, so she must have excellent eyesight.\" Which unstated premise is needed to make this argument logically valid?",
+			"choices": [
+				"All pilots have excellent eyesight.",
+				"Everyone with excellent eyesight is a pilot.",
+				"Some pilots have excellent eyesight.",
+				"Mira recently passed an eye test."
+			],
+			"answer": "All pilots have excellent eyesight.",
+			"explanation": "The argument has the shape \"m is P, so m is E\", which is valid only with \"all P are E\". The converse (\"everyone with excellent eyesight is a pilot\") doesn't help, and \"some pilots…\" is too weak to reach Mira.",
+			"tags": [
+				"generated",
+				"missing-premise",
+				"informal-logic",
+				"syllogism",
+				"validity"
+			]
+		},
+		{
+			"id": "gen-logic-169",
+			"domain": "logic",
+			"type": "input",
+			"difficulty": 4,
+			"prompt": "You have 25 racehorses and a track that fits 5 horses per race. There is no stopwatch — a race only tells you the finishing order of the horses in it — and each horse always runs at exactly the same speed. What is the minimum number of races that guarantees you can name the 3 fastest horses, in order?",
+			"answer": "7",
+			"accepted": [
+				"7",
+				"seven"
+			],
+			"explanation": "Race five heats (5 races), then race the five heat winners (race 6); its winner is the fastest overall. Only five horses can still be 2nd or 3rd: the 2nd and 3rd of race 6, the 2nd and 3rd from the overall winner's heat, and the runner-up from the heat of race 6's runner-up. Race them (race 7) and take the top two. Fewer can't guarantee it: five races are needed just to run every horse, the heat winners have then never met, so a sixth is needed to find the fastest, and that still leaves five candidates for 2nd and 3rd.",
+			"tags": [
+				"generated",
+				"strategy",
+				"optimization",
+				"classic",
+				"tournament"
+			]
+		},
+		{
+			"id": "gen-logic-170",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "A bag holds 20 black stones and 13 white stones. You repeatedly take out two stones: if they are the same colour you put back one black stone; if they differ you put back one white stone. Each step removes one stone in total, so eventually a single stone remains. What colour is it?",
+			"choices": [
+				"White",
+				"Black",
+				"It depends on the order of the draws",
+				"It can't be determined without knowing every draw"
+			],
+			"answer": "White",
+			"explanation": "Look at the number of white stones: it falls by 2 (two whites out, a black in) or stays the same (two blacks out; or one white out and one white back). So its parity never changes. It starts odd (13), so it can never reach 0 — the last stone must be white.",
+			"tags": [
+				"generated",
+				"invariant",
+				"parity",
+				"aha",
+				"process"
+			]
+		},
+		{
+			"id": "gen-logic-171",
+			"domain": "logic",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "You pick distinct whole numbers from 1 to 20, without seeing the result until you're done. What is the smallest number of picks that guarantees two of your numbers add up to exactly 21?",
+			"answer": "11",
+			"accepted": [
+				"11",
+				"eleven"
+			],
+			"explanation": "Split 1–20 into the ten pairs that sum to 21: (1,20), (2,19), …, (10,11). Ten picks can take one from each pair (e.g. 1–10) and avoid 21; an eleventh pick must complete a pair, by pigeonhole.",
+			"tags": [
+				"generated",
+				"pigeonhole",
+				"counting",
+				"worst-case"
+			]
+		},
+		{
+			"id": "gen-logic-172",
+			"domain": "logic",
+			"type": "choice",
+			"difficulty": 1,
+			"prompt": "How much dirt is there in a hole that is 2 m long, 3 m wide and 1 m deep?",
+			"choices": [
+				"6 cubic metres",
+				"3 cubic metres",
+				"None — it's a hole",
+				"12 cubic metres"
+			],
+			"answer": "None — it's a hole",
+			"explanation": "A hole is the absence of dirt; the 6 m³ is how much was dug out, not how much is in it.",
+			"tags": [
+				"generated",
+				"trick",
+				"reading-trap",
+				"lateral"
+			]
+		}
+	]
+}

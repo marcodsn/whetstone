@@ -1,0 +1,132 @@
+{
+	"pack": "gen-code-20261221",
+	"exercises": [
+		{
+			"id": "gen-code-156",
+			"domain": "code",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "What does this Python print?",
+			"code": {
+				"lang": "python",
+				"src": "print(\"ab\" \"cd\" * 2)"
+			},
+			"answer": "abcdabcd",
+			"accepted": [
+				"abcdabcd",
+				"'abcdabcd'",
+				"\"abcdabcd\""
+			],
+			"explanation": "Adjacent string literals are joined at compile time, before any operator is applied, so `\"ab\" \"cd\" * 2` is `\"abcd\" * 2`. It is not `\"ab\" + (\"cd\" * 2)`.",
+			"tags": [
+				"generated",
+				"python",
+				"predict-output",
+				"strings",
+				"gotcha",
+				"operators"
+			]
+		},
+		{
+			"id": "gen-code-157",
+			"domain": "code",
+			"type": "input",
+			"difficulty": 2,
+			"prompt": "What does this C program print?",
+			"code": {
+				"lang": "c",
+				"src": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%.1f\\n\", 7 / 2 * 2.0);\n    return 0;\n}"
+			},
+			"answer": "6.0",
+			"accepted": [
+				"6.0"
+			],
+			"explanation": "Evaluation goes left to right: `7 / 2` is integer division, giving `3`, and only then is it multiplied by `2.0`, giving `6.0`. The conversion to floating point comes too late to save the lost half.",
+			"tags": [
+				"generated",
+				"c",
+				"predict-output",
+				"integer-division",
+				"operators"
+			]
+		},
+		{
+			"id": "gen-code-158",
+			"domain": "code",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "`contains` is meant to report whether `x` is in `arr`. How does it actually behave for `arr = ['a', 'b']`?",
+			"code": {
+				"lang": "javascript",
+				"src": "function contains(arr, x) {\n  if (arr.indexOf(x)) {\n    return true;\n  }\n  return false;\n}"
+			},
+			"choices": [
+				"It works correctly",
+				"It returns `false` for `'a'` and `true` for `'b'` and for `'z'`",
+				"It always returns `true`",
+				"It returns `false` for every input"
+			],
+			"answer": "It returns `false` for `'a'` and `true` for `'b'` and for `'z'`",
+			"explanation": "`indexOf` returns the position (0 for the first element) or `-1` when missing. `0` is falsy and `-1` is truthy, so the test is backwards at exactly those two values. Use `arr.indexOf(x) !== -1` or `arr.includes(x)`.",
+			"tags": [
+				"generated",
+				"javascript",
+				"spot-the-bug",
+				"truthiness",
+				"arrays"
+			]
+		},
+		{
+			"id": "gen-code-159",
+			"domain": "code",
+			"type": "choice",
+			"difficulty": 4,
+			"prompt": "What is the time complexity of `power(base, n)` as a function of `n`, counting multiplications?",
+			"code": {
+				"lang": "python",
+				"src": "def power(base, n):\n    if n == 0:\n        return 1\n    if n % 2 == 0:\n        return power(base, n // 2) * power(base, n // 2)\n    return base * power(base, n - 1)"
+			},
+			"choices": [
+				"O(log n)",
+				"O(n)",
+				"O(n log n)",
+				"O(2^n)"
+			],
+			"answer": "O(n)",
+			"explanation": "Even exponents make two identical recursive calls instead of computing `power(base, n // 2)` once and squaring it. That gives $T(n) = 2T(n/2) + O(1)$, which is $O(n)$ — no better than multiplying `base` n times. Storing the half result restores $O(\\log n)$.",
+			"tags": [
+				"generated",
+				"python",
+				"complexity",
+				"recursion",
+				"algorithms"
+			]
+		},
+		{
+			"id": "gen-code-160",
+			"domain": "code",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "`players` is a list of `(name, score)` tuples. You want the highest score first, with players on equal scores listed alphabetically by name. Which key belongs in the blank?",
+			"code": {
+				"lang": "python",
+				"src": "ranked = sorted(players, key=____)"
+			},
+			"choices": [
+				"`lambda p: (p[1], p[0])`",
+				"`lambda p: (-p[1], p[0])`",
+				"`lambda p: (-p[1], -p[0])`",
+				"`lambda p: -p[1]`"
+			],
+			"answer": "`lambda p: (-p[1], p[0])`",
+			"explanation": "Tuples compare element by element, so negating the score sorts it descending while the name breaks ties ascending. `-p[0]` raises `TypeError` (you can't negate a string), and `-p[1]` alone leaves ties in their original order (sorting is stable), not alphabetical.",
+			"tags": [
+				"generated",
+				"python",
+				"fill-in-the-blank",
+				"sorting",
+				"tuples"
+			]
+		}
+	]
+}

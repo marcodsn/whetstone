@@ -1,0 +1,147 @@
+{
+	"pack": "gen-math-20261221",
+	"exercises": [
+		{
+			"id": "gen-math-226",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 2,
+			"prompt": "In a number pyramid, each brick holds the sum of the two bricks directly beneath it. The bottom row reads $2,\\ ?,\\ 4,\\ 1$ and the single brick at the top holds $36$. What is the missing number?",
+			"answer": "7",
+			"accepted": [
+				"7",
+				"seven"
+			],
+			"explanation": "Each bottom number reaches the top with weights $1, 3, 3, 1$ (Pascal's row), so the top is $2 + 3x + 3\\cdot4 + 1 = 15 + 3x = 36$, giving $x = 7$. Check: $9, 11, 5 \\to 20, 16 \\to 36$.",
+			"tags": [
+				"generated",
+				"recreational",
+				"puzzle",
+				"algebra",
+				"pascal"
+			]
+		},
+		{
+			"id": "gen-math-227",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 2,
+			"prompt": "Compute in your head: $125 \\times 64$",
+			"answer": "8000",
+			"accepted": [
+				"8000",
+				"8,000",
+				"8 000"
+			],
+			"explanation": "Pair 125 with 8, since $125 \\times 8 = 1000$: $125 \\times 64 = 125 \\times 8 \\times 8 = 1000 \\times 8 = 8000$.",
+			"tags": [
+				"generated",
+				"mental-math",
+				"arithmetic-trick",
+				"recreational"
+			]
+		},
+		{
+			"id": "gen-math-228",
+			"domain": "math",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "Three friends settle who pays for coffee by \"odd one out\": each flips a fair coin at the same time. If exactly one coin differs from the other two, its owner pays; if all three match, they flip again. What is the probability the game is settled on the first round?",
+			"choices": [
+				"$1/4$",
+				"$1/2$",
+				"$2/3$",
+				"$3/4$"
+			],
+			"answer": "$3/4$",
+			"explanation": "All three coins match in only 2 of the 8 equally likely outcomes (HHH, TTT). In the other 6, exactly one coin differs, so the game ends with probability $6/8 = 3/4$.",
+			"tags": [
+				"generated",
+				"probability",
+				"recreational",
+				"coins",
+				"complement"
+			]
+		},
+		{
+			"id": "gen-math-229",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "You have a 2026 wall calendar. 1 January 2026 is a Thursday and 2026 is not a leap year. What is the next year in which you could hang it up again and have every date fall on the right weekday?",
+			"answer": "2037",
+			"accepted": [
+				"2037"
+			],
+			"explanation": "You need a non-leap year starting on Thursday. 1 January moves forward one weekday per year (two after a leap year): 2027 Fri, 2028 Sat, 2029 Mon, 2030 Tue, 2031 Wed, 2032 Thu — but 2032 is a leap year, so it doesn't match after February. Continuing: 2033 Sat, 2034 Sun, 2035 Mon, 2036 Tue, 2037 Thu.",
+			"tags": [
+				"generated",
+				"recreational",
+				"calendar",
+				"modular-arithmetic",
+				"trap"
+			]
+		},
+		{
+			"id": "gen-math-230",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 4,
+			"prompt": "There is exactly one four-digit perfect square of the form $AABB$ — its first two digits are equal and its last two digits are equal. What is it?",
+			"answer": "7744",
+			"accepted": [
+				"7744",
+				"7,744"
+			],
+			"explanation": "$AABB = 1100A + 11B = 11(100A + B)$, so the square must be divisible by $121$, making $100A + B = 11k^2$; since $100A + B \\equiv A + B \\pmod{11}$ we need $A + B = 11$. Then $100A + B = 99A + 11 = 11(9A + 1)$, so $9A + 1$ must be a perfect square: only $A = 7$ works ($64$), giving $7744 = 88^2$.",
+			"tags": [
+				"generated",
+				"recreational",
+				"number-theory",
+				"squares",
+				"divisibility"
+			]
+		},
+		{
+			"id": "gen-math-231",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 1,
+			"prompt": "A train leaves at 10:47 and arrives at 13:15 the same day. How many minutes does the journey take?",
+			"answer": "148",
+			"accepted": [
+				"148",
+				"148 minutes",
+				"148 min",
+				"2h28m",
+				"2 h 28 min"
+			],
+			"explanation": "From 10:47 to 11:00 is 13 minutes, 11:00 to 13:00 is 120, and 13:00 to 13:15 is 15: $13 + 120 + 15 = 148$ minutes (2 h 28 min).",
+			"tags": [
+				"generated",
+				"mental-math",
+				"time",
+				"arithmetic"
+			]
+		},
+		{
+			"id": "gen-math-232",
+			"domain": "math",
+			"type": "input",
+			"difficulty": 2,
+			"prompt": "\"If I had 3 more coins, I'd have exactly twice as many as I would if I had 3 fewer.\" How many coins do I have?",
+			"answer": "9",
+			"accepted": [
+				"9",
+				"nine"
+			],
+			"explanation": "Solve $x + 3 = 2(x - 3)$: $x + 3 = 2x - 6$, so $x = 9$. Check: $12$ is twice $6$.",
+			"tags": [
+				"generated",
+				"algebra",
+				"word-problem",
+				"recreational"
+			]
+		}
+	]
+}

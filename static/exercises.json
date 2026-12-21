@@ -4316,6 +4316,133 @@
 		]
 	},
 	{
+		"id": "gen-code-156",
+		"domain": "code",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "What does this Python print?",
+		"code": {
+			"lang": "python",
+			"src": "print(\"ab\" \"cd\" * 2)"
+		},
+		"answer": "abcdabcd",
+		"accepted": [
+			"abcdabcd",
+			"'abcdabcd'",
+			"\"abcdabcd\""
+		],
+		"explanation": "Adjacent string literals are joined at compile time, before any operator is applied, so `\"ab\" \"cd\" * 2` is `\"abcd\" * 2`. It is not `\"ab\" + (\"cd\" * 2)`.",
+		"tags": [
+			"generated",
+			"python",
+			"predict-output",
+			"strings",
+			"gotcha",
+			"operators"
+		]
+	},
+	{
+		"id": "gen-code-157",
+		"domain": "code",
+		"type": "input",
+		"difficulty": 2,
+		"prompt": "What does this C program print?",
+		"code": {
+			"lang": "c",
+			"src": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%.1f\\n\", 7 / 2 * 2.0);\n    return 0;\n}"
+		},
+		"answer": "6.0",
+		"accepted": [
+			"6.0"
+		],
+		"explanation": "Evaluation goes left to right: `7 / 2` is integer division, giving `3`, and only then is it multiplied by `2.0`, giving `6.0`. The conversion to floating point comes too late to save the lost half.",
+		"tags": [
+			"generated",
+			"c",
+			"predict-output",
+			"integer-division",
+			"operators"
+		]
+	},
+	{
+		"id": "gen-code-158",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "`contains` is meant to report whether `x` is in `arr`. How does it actually behave for `arr = ['a', 'b']`?",
+		"code": {
+			"lang": "javascript",
+			"src": "function contains(arr, x) {\n  if (arr.indexOf(x)) {\n    return true;\n  }\n  return false;\n}"
+		},
+		"choices": [
+			"It works correctly",
+			"It returns `false` for `'a'` and `true` for `'b'` and for `'z'`",
+			"It always returns `true`",
+			"It returns `false` for every input"
+		],
+		"answer": "It returns `false` for `'a'` and `true` for `'b'` and for `'z'`",
+		"explanation": "`indexOf` returns the position (0 for the first element) or `-1` when missing. `0` is falsy and `-1` is truthy, so the test is backwards at exactly those two values. Use `arr.indexOf(x) !== -1` or `arr.includes(x)`.",
+		"tags": [
+			"generated",
+			"javascript",
+			"spot-the-bug",
+			"truthiness",
+			"arrays"
+		]
+	},
+	{
+		"id": "gen-code-159",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 4,
+		"prompt": "What is the time complexity of `power(base, n)` as a function of `n`, counting multiplications?",
+		"code": {
+			"lang": "python",
+			"src": "def power(base, n):\n    if n == 0:\n        return 1\n    if n % 2 == 0:\n        return power(base, n // 2) * power(base, n // 2)\n    return base * power(base, n - 1)"
+		},
+		"choices": [
+			"O(log n)",
+			"O(n)",
+			"O(n log n)",
+			"O(2^n)"
+		],
+		"answer": "O(n)",
+		"explanation": "Even exponents make two identical recursive calls instead of computing `power(base, n // 2)` once and squaring it. That gives $T(n) = 2T(n/2) + O(1)$, which is $O(n)$ — no better than multiplying `base` n times. Storing the half result restores $O(\\log n)$.",
+		"tags": [
+			"generated",
+			"python",
+			"complexity",
+			"recursion",
+			"algorithms"
+		]
+	},
+	{
+		"id": "gen-code-160",
+		"domain": "code",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "`players` is a list of `(name, score)` tuples. You want the highest score first, with players on equal scores listed alphabetically by name. Which key belongs in the blank?",
+		"code": {
+			"lang": "python",
+			"src": "ranked = sorted(players, key=____)"
+		},
+		"choices": [
+			"`lambda p: (p[1], p[0])`",
+			"`lambda p: (-p[1], p[0])`",
+			"`lambda p: (-p[1], -p[0])`",
+			"`lambda p: -p[1]`"
+		],
+		"answer": "`lambda p: (-p[1], p[0])`",
+		"explanation": "Tuples compare element by element, so negating the score sorts it descending while the name breaks ties ascending. `-p[0]` raises `TypeError` (you can't negate a string), and `-p[1]` alone leaves ties in their original order (sorting is stable), not alphabetical.",
+		"tags": [
+			"generated",
+			"python",
+			"fill-in-the-blank",
+			"sorting",
+			"tuples"
+		]
+	},
+	{
 		"domain": "general",
 		"type": "self",
 		"difficulty": 3,
@@ -9186,6 +9313,216 @@
 		]
 	},
 	{
+		"id": "gen-general-248",
+		"domain": "general",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "A classic black-and-white soccer ball is stitched from 12 black pentagons and some white hexagons. Every edge of every pentagon borders a hexagon, and every hexagon borders exactly 3 pentagons. How many white hexagons are there?",
+		"answer": "20",
+		"accepted": [
+			"20",
+			"twenty"
+		],
+		"explanation": "Count pentagon–hexagon borders two ways: 12 pentagons × 5 edges = 60 borders, and each hexagon accounts for 3 of them, so there are 60 ÷ 3 = 20 hexagons (the truncated icosahedron).",
+		"tags": [
+			"generated",
+			"aha",
+			"counting",
+			"double-counting",
+			"geometry"
+		]
+	},
+	{
+		"id": "gen-general-249",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "Which US state is closest (shortest straight-line distance) to the African mainland?",
+		"choices": [
+			"Florida",
+			"Georgia",
+			"North Carolina",
+			"Maine"
+		],
+		"answer": "Maine",
+		"explanation": "Africa's west coast bulges north toward Morocco, and the US coast swings east as you go north. West Quoddy Head, Maine, is about 5,100 km (3,150 mi) from Morocco, closer than any point in Florida, Georgia or the Carolinas.",
+		"tags": [
+			"generated",
+			"geography",
+			"surprising",
+			"trivia",
+			"maps"
+		]
+	},
+	{
+		"id": "gen-general-250",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "Tourists in London point at the famous clock tower at the Palace of Westminster and call it \"Big Ben\". Strictly speaking, what does the name Big Ben refer to?",
+		"choices": [
+			"The clock tower itself",
+			"The great bell inside the tower",
+			"The clock's four dials",
+			"The whole Palace of Westminster"
+		],
+		"answer": "The great bell inside the tower",
+		"explanation": "Big Ben is the nickname of the Great Bell that strikes the hours. The tower was officially renamed Elizabeth Tower in 2012 (before that, simply the Clock Tower).",
+		"tags": [
+			"generated",
+			"naming-trap",
+			"trivia",
+			"history"
+		]
+	},
+	{
+		"id": "gen-general-251",
+		"domain": "general",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "Spell out the English number words: one, two, three, four, … Which number is the only one whose letters appear in strictly alphabetical order?",
+		"answer": "forty",
+		"accepted": [
+			"forty",
+			"40",
+			"Forty"
+		],
+		"explanation": "F-O-R-T-Y: f < o < r < t < y. Note it is spelled \"forty\", not \"fourty\" — the dropped U is what makes it work.",
+		"tags": [
+			"generated",
+			"wordplay",
+			"language",
+			"numbers"
+		]
+	},
+	{
+		"id": "gen-general-252",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 4,
+		"prompt": "A standard 52-card deck is shuffled thoroughly. What is the probability that the ace of spades and the king of spades end up right next to each other somewhere in the deck (in either order)?",
+		"choices": [
+			"$1/2652$",
+			"$1/52$",
+			"$1/26$",
+			"$1/13$"
+		],
+		"answer": "$1/26$",
+		"explanation": "Count adjacent pairs of positions: there are 51, and the two cards can occupy each pair in 2 orders, out of $52 \\times 51$ equally likely placements of the two cards. That gives $\\frac{2 \\times 51}{52 \\times 51} = \\frac{2}{52} = \\frac{1}{26} \\approx 3.8\\%$ — far more likely than most people guess.",
+		"tags": [
+			"generated",
+			"probability-intuition",
+			"probability",
+			"cards"
+		]
+	},
+	{
+		"id": "gen-general-253",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "At the supermarket you join one of three checkout lines that look identical. Assume each line is equally likely to be the fastest. What is the probability that at least one of the other two lines moves faster than yours?",
+		"choices": [
+			"$1/3$",
+			"$1/2$",
+			"$2/3$",
+			"$3/4$"
+		],
+		"answer": "$2/3$",
+		"explanation": "Yours is the fastest only 1 time in 3, so another line beats you 2 times in 3. That's why \"the other line always moves faster\" feels true — most of the time, it does.",
+		"tags": [
+			"generated",
+			"probability-intuition",
+			"probability",
+			"cognitive-bias",
+			"everyday"
+		]
+	},
+	{
+		"id": "gen-general-254",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 4,
+		"prompt": "You need a yes/no question answered. Option A: one expert who is right 90% of the time. Option B: three advisers who are each independently right 80% of the time, and you go with their majority vote. Which option is more likely to give the right answer?",
+		"choices": [
+			"Option A, the single expert — but only barely",
+			"Option B, the majority vote — clearly better",
+			"Option B, the majority vote — but only barely",
+			"They are exactly equally reliable"
+		],
+		"answer": "Option A, the single expert — but only barely",
+		"explanation": "The majority is right when all three are right ($0.8^3 = 0.512$) or exactly two are ($3 \\times 0.8^2 \\times 0.2 = 0.384$), a total of 0.896 — just under the expert's 0.900. Majorities help, but three voters is not enough to beat a much better individual.",
+		"tags": [
+			"generated",
+			"probability-intuition",
+			"probability",
+			"binomial",
+			"aha"
+		]
+	},
+	{
+		"id": "gen-general-255",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "If you could unravel all the DNA in the nucleus of a single human cell and lay it end to end, roughly how long would it be?",
+		"choices": [
+			"About 2 millimetres",
+			"About 20 centimetres",
+			"About 2 metres",
+			"About 2 kilometres"
+		],
+		"answer": "About 2 metres",
+		"explanation": "A diploid human cell holds about 6.4 billion base pairs, each about 0.34 nm long: $6.4\\times10^9 \\times 0.34\\,\\text{nm} \\approx 2.2$ m — packed into a nucleus a few micrometres across.",
+		"tags": [
+			"generated",
+			"estimation",
+			"biology",
+			"scale"
+		]
+	},
+	{
+		"id": "gen-general-256",
+		"domain": "general",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "Over the years, a woman in a small town married more than 30 different men from that town. She never divorced, none of the men died, she was never widowed, and she broke no law. How is this possible?",
+		"choices": [
+			"She was the town's wedding officiant, marrying each man to his bride",
+			"All the marriages were annulled, which doesn't count as divorce",
+			"She lived in a country where polygamy is legal",
+			"The men were all the same person using different names"
+		],
+		"answer": "She was the town's wedding officiant, marrying each man to his bride",
+		"explanation": "\"Married\" can mean \"performed the wedding of\". A celebrant, registrar or member of the clergy marries couples all the time without being a spouse.",
+		"tags": [
+			"generated",
+			"lateral",
+			"riddle",
+			"wordplay",
+			"reading-trap"
+		]
+	},
+	{
+		"id": "gen-general-257",
+		"domain": "general",
+		"type": "input",
+		"difficulty": 2,
+		"prompt": "How many of the 50 US states have a coastline on the Pacific Ocean?",
+		"answer": "5",
+		"accepted": [
+			"5",
+			"five"
+		],
+		"explanation": "Washington, Oregon and California are the obvious three — but Alaska and Hawaii also front the Pacific, making five.",
+		"tags": [
+			"generated",
+			"geography",
+			"trivia",
+			"trick"
+		]
+	},
+	{
 		"domain": "latex",
 		"type": "choice",
 		"difficulty": 2,
@@ -10583,6 +10920,70 @@
 			"generated",
 			"symbols",
 			"operators"
+		]
+	},
+	{
+		"id": "gen-latex-076",
+		"domain": "latex",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "What does the source `$\\sqrt x+1$` render as?",
+		"choices": [
+			"$\\sqrt{x+1}$",
+			"$\\sqrt{x}+1$",
+			"$\\sqrt{x}$ followed by an error",
+			"$\\sqrt{\\,}x+1$ (an empty root)"
+		],
+		"answer": "$\\sqrt{x}+1$",
+		"explanation": "Like `^` and `_`, `\\sqrt` without braces takes only the next single token, so only the `x` goes under the root. Write `\\sqrt{x+1}` to put the whole sum inside.",
+		"tags": [
+			"generated",
+			"render-prediction",
+			"gotcha",
+			"roots"
+		]
+	},
+	{
+		"id": "gen-latex-077",
+		"domain": "latex",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "The source `$a^b^c$` stops with a \"Double superscript\" error. Which source correctly renders the power tower $a^{b^c}$?",
+		"choices": [
+			"`$a^{b^c}$`",
+			"`$a^(b^c)$`",
+			"`$a^b{}^c$`",
+			"`$a^{b}^{c}$`"
+		],
+		"answer": "`$a^{b^c}$`",
+		"explanation": "Two `^` in a row on the same base are ambiguous, so TeX refuses. Bracing the exponent makes `b^c` a single group that is itself raised: `a^{b^c}`. `a^{b}^{c}` is still a double superscript, `a^(b^c)` raises only the `(`, and `a^b{}^c` sets $c$ beside $a^b$ at the same height rather than on top of $b$.",
+		"tags": [
+			"generated",
+			"spot-the-bug",
+			"errors",
+			"superscript"
+		]
+	},
+	{
+		"id": "gen-latex-078",
+		"domain": "latex",
+		"type": "choice",
+		"difficulty": 4,
+		"prompt": "Which source produces the evaluation bar $\\left.\\frac{df}{dx}\\right|_{x=0}$, with the vertical line growing to the full height of the fraction?",
+		"choices": [
+			"`\\left.\\frac{df}{dx}\\right|_{x=0}`",
+			"`\\frac{df}{dx}\\right|_{x=0}`",
+			"`\\left|\\frac{df}{dx}\\right|_{x=0}`",
+			"`\\left(\\frac{df}{dx}\\right|_{x=0}`"
+		],
+		"answer": "`\\left.\\frac{df}{dx}\\right|_{x=0}`",
+		"explanation": "`\\left` and `\\right` must come in pairs, and `\\left.` is an invisible delimiter that exists only to satisfy that rule. Without any `\\left` you get an error; with `\\left|` you get absolute-value bars on both sides.",
+		"tags": [
+			"generated",
+			"which-source",
+			"delimiters",
+			"sizing",
+			"calculus"
 		]
 	},
 	{
@@ -13770,6 +14171,132 @@
 			"pigeonhole",
 			"proof",
 			"geometry"
+		]
+	},
+	{
+		"id": "gen-logic-167",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 4,
+		"prompt": "Three teams — A, B and C — each played the other two exactly once. The final table shows:\n\n- **A**: won 2, goals scored 4, goals conceded 1\n- **B**: drew 1, lost 1, goals scored 2, goals conceded 3\n- **C**: drew 1, lost 1, goals scored 1, goals conceded 3\n\nWhat was the score of the match between A and B?",
+		"choices": [
+			"A 1–0 B",
+			"A 2–1 B",
+			"A 2–0 B",
+			"A 3–2 B"
+		],
+		"answer": "A 2–1 B",
+		"explanation": "A beat both teams, so B v C was the draw, say $x$–$x$. A conceded 1 in total, made up of B's goals against A ($2 - x$) and C's ($1 - x$): $3 - 2x = 1$, so $x = 1$. B therefore scored 1 against A and conceded $3 - 1 = 2$ to A: A 2–1 B (and A 2–0 C).",
+		"tags": [
+			"generated",
+			"deduction",
+			"constraint-puzzle",
+			"sports",
+			"table-reconstruction"
+		]
+	},
+	{
+		"id": "gen-logic-168",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "\"Mira is a pilot, so she must have excellent eyesight.\" Which unstated premise is needed to make this argument logically valid?",
+		"choices": [
+			"All pilots have excellent eyesight.",
+			"Everyone with excellent eyesight is a pilot.",
+			"Some pilots have excellent eyesight.",
+			"Mira recently passed an eye test."
+		],
+		"answer": "All pilots have excellent eyesight.",
+		"explanation": "The argument has the shape \"m is P, so m is E\", which is valid only with \"all P are E\". The converse (\"everyone with excellent eyesight is a pilot\") doesn't help, and \"some pilots…\" is too weak to reach Mira.",
+		"tags": [
+			"generated",
+			"missing-premise",
+			"informal-logic",
+			"syllogism",
+			"validity"
+		]
+	},
+	{
+		"id": "gen-logic-169",
+		"domain": "logic",
+		"type": "input",
+		"difficulty": 4,
+		"prompt": "You have 25 racehorses and a track that fits 5 horses per race. There is no stopwatch — a race only tells you the finishing order of the horses in it — and each horse always runs at exactly the same speed. What is the minimum number of races that guarantees you can name the 3 fastest horses, in order?",
+		"answer": "7",
+		"accepted": [
+			"7",
+			"seven"
+		],
+		"explanation": "Race five heats (5 races), then race the five heat winners (race 6); its winner is the fastest overall. Only five horses can still be 2nd or 3rd: the 2nd and 3rd of race 6, the 2nd and 3rd from the overall winner's heat, and the runner-up from the heat of race 6's runner-up. Race them (race 7) and take the top two. Fewer can't guarantee it: five races are needed just to run every horse, the heat winners have then never met, so a sixth is needed to find the fastest, and that still leaves five candidates for 2nd and 3rd.",
+		"tags": [
+			"generated",
+			"strategy",
+			"optimization",
+			"classic",
+			"tournament"
+		]
+	},
+	{
+		"id": "gen-logic-170",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 3,
+		"prompt": "A bag holds 20 black stones and 13 white stones. You repeatedly take out two stones: if they are the same colour you put back one black stone; if they differ you put back one white stone. Each step removes one stone in total, so eventually a single stone remains. What colour is it?",
+		"choices": [
+			"White",
+			"Black",
+			"It depends on the order of the draws",
+			"It can't be determined without knowing every draw"
+		],
+		"answer": "White",
+		"explanation": "Look at the number of white stones: it falls by 2 (two whites out, a black in) or stays the same (two blacks out; or one white out and one white back). So its parity never changes. It starts odd (13), so it can never reach 0 — the last stone must be white.",
+		"tags": [
+			"generated",
+			"invariant",
+			"parity",
+			"aha",
+			"process"
+		]
+	},
+	{
+		"id": "gen-logic-171",
+		"domain": "logic",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "You pick distinct whole numbers from 1 to 20, without seeing the result until you're done. What is the smallest number of picks that guarantees two of your numbers add up to exactly 21?",
+		"answer": "11",
+		"accepted": [
+			"11",
+			"eleven"
+		],
+		"explanation": "Split 1–20 into the ten pairs that sum to 21: (1,20), (2,19), …, (10,11). Ten picks can take one from each pair (e.g. 1–10) and avoid 21; an eleventh pick must complete a pair, by pigeonhole.",
+		"tags": [
+			"generated",
+			"pigeonhole",
+			"counting",
+			"worst-case"
+		]
+	},
+	{
+		"id": "gen-logic-172",
+		"domain": "logic",
+		"type": "choice",
+		"difficulty": 1,
+		"prompt": "How much dirt is there in a hole that is 2 m long, 3 m wide and 1 m deep?",
+		"choices": [
+			"6 cubic metres",
+			"3 cubic metres",
+			"None — it's a hole",
+			"12 cubic metres"
+		],
+		"answer": "None — it's a hole",
+		"explanation": "A hole is the absence of dirt; the 6 m³ is how much was dug out, not how much is in it.",
+		"tags": [
+			"generated",
+			"trick",
+			"reading-trap",
+			"lateral"
 		]
 	},
 	{
@@ -18031,6 +18558,148 @@
 			"recreational",
 			"counting",
 			"combinatorics"
+		]
+	},
+	{
+		"id": "gen-math-226",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 2,
+		"prompt": "In a number pyramid, each brick holds the sum of the two bricks directly beneath it. The bottom row reads $2,\\ ?,\\ 4,\\ 1$ and the single brick at the top holds $36$. What is the missing number?",
+		"answer": "7",
+		"accepted": [
+			"7",
+			"seven"
+		],
+		"explanation": "Each bottom number reaches the top with weights $1, 3, 3, 1$ (Pascal's row), so the top is $2 + 3x + 3\\cdot4 + 1 = 15 + 3x = 36$, giving $x = 7$. Check: $9, 11, 5 \\to 20, 16 \\to 36$.",
+		"tags": [
+			"generated",
+			"recreational",
+			"puzzle",
+			"algebra",
+			"pascal"
+		]
+	},
+	{
+		"id": "gen-math-227",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 2,
+		"prompt": "Compute in your head: $125 \\times 64$",
+		"answer": "8000",
+		"accepted": [
+			"8000",
+			"8,000",
+			"8 000"
+		],
+		"explanation": "Pair 125 with 8, since $125 \\times 8 = 1000$: $125 \\times 64 = 125 \\times 8 \\times 8 = 1000 \\times 8 = 8000$.",
+		"tags": [
+			"generated",
+			"mental-math",
+			"arithmetic-trick",
+			"recreational"
+		]
+	},
+	{
+		"id": "gen-math-228",
+		"domain": "math",
+		"type": "choice",
+		"difficulty": 2,
+		"prompt": "Three friends settle who pays for coffee by \"odd one out\": each flips a fair coin at the same time. If exactly one coin differs from the other two, its owner pays; if all three match, they flip again. What is the probability the game is settled on the first round?",
+		"choices": [
+			"$1/4$",
+			"$1/2$",
+			"$2/3$",
+			"$3/4$"
+		],
+		"answer": "$3/4$",
+		"explanation": "All three coins match in only 2 of the 8 equally likely outcomes (HHH, TTT). In the other 6, exactly one coin differs, so the game ends with probability $6/8 = 3/4$.",
+		"tags": [
+			"generated",
+			"probability",
+			"recreational",
+			"coins",
+			"complement"
+		]
+	},
+	{
+		"id": "gen-math-229",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 3,
+		"prompt": "You have a 2026 wall calendar. 1 January 2026 is a Thursday and 2026 is not a leap year. What is the next year in which you could hang it up again and have every date fall on the right weekday?",
+		"answer": "2037",
+		"accepted": [
+			"2037"
+		],
+		"explanation": "You need a non-leap year starting on Thursday. 1 January moves forward one weekday per year (two after a leap year): 2027 Fri, 2028 Sat, 2029 Mon, 2030 Tue, 2031 Wed, 2032 Thu — but 2032 is a leap year, so it doesn't match after February. Continuing: 2033 Sat, 2034 Sun, 2035 Mon, 2036 Tue, 2037 Thu.",
+		"tags": [
+			"generated",
+			"recreational",
+			"calendar",
+			"modular-arithmetic",
+			"trap"
+		]
+	},
+	{
+		"id": "gen-math-230",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 4,
+		"prompt": "There is exactly one four-digit perfect square of the form $AABB$ — its first two digits are equal and its last two digits are equal. What is it?",
+		"answer": "7744",
+		"accepted": [
+			"7744",
+			"7,744"
+		],
+		"explanation": "$AABB = 1100A + 11B = 11(100A + B)$, so the square must be divisible by $121$, making $100A + B = 11k^2$; since $100A + B \\equiv A + B \\pmod{11}$ we need $A + B = 11$. Then $100A + B = 99A + 11 = 11(9A + 1)$, so $9A + 1$ must be a perfect square: only $A = 7$ works ($64$), giving $7744 = 88^2$.",
+		"tags": [
+			"generated",
+			"recreational",
+			"number-theory",
+			"squares",
+			"divisibility"
+		]
+	},
+	{
+		"id": "gen-math-231",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 1,
+		"prompt": "A train leaves at 10:47 and arrives at 13:15 the same day. How many minutes does the journey take?",
+		"answer": "148",
+		"accepted": [
+			"148",
+			"148 minutes",
+			"148 min",
+			"2h28m",
+			"2 h 28 min"
+		],
+		"explanation": "From 10:47 to 11:00 is 13 minutes, 11:00 to 13:00 is 120, and 13:00 to 13:15 is 15: $13 + 120 + 15 = 148$ minutes (2 h 28 min).",
+		"tags": [
+			"generated",
+			"mental-math",
+			"time",
+			"arithmetic"
+		]
+	},
+	{
+		"id": "gen-math-232",
+		"domain": "math",
+		"type": "input",
+		"difficulty": 2,
+		"prompt": "\"If I had 3 more coins, I'd have exactly twice as many as I would if I had 3 fewer.\" How many coins do I have?",
+		"answer": "9",
+		"accepted": [
+			"9",
+			"nine"
+		],
+		"explanation": "Solve $x + 3 = 2(x - 3)$: $x + 3 = 2x - 6$, so $x = 9$. Check: $12$ is twice $6$.",
+		"tags": [
+			"generated",
+			"algebra",
+			"word-problem",
+			"recreational"
 		]
 	},
 	{

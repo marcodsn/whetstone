@@ -1,0 +1,215 @@
+{
+	"pack": "gen-general-20261221",
+	"exercises": [
+		{
+			"id": "gen-general-248",
+			"domain": "general",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "A classic black-and-white soccer ball is stitched from 12 black pentagons and some white hexagons. Every edge of every pentagon borders a hexagon, and every hexagon borders exactly 3 pentagons. How many white hexagons are there?",
+			"answer": "20",
+			"accepted": [
+				"20",
+				"twenty"
+			],
+			"explanation": "Count pentagon–hexagon borders two ways: 12 pentagons × 5 edges = 60 borders, and each hexagon accounts for 3 of them, so there are 60 ÷ 3 = 20 hexagons (the truncated icosahedron).",
+			"tags": [
+				"generated",
+				"aha",
+				"counting",
+				"double-counting",
+				"geometry"
+			]
+		},
+		{
+			"id": "gen-general-249",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "Which US state is closest (shortest straight-line distance) to the African mainland?",
+			"choices": [
+				"Florida",
+				"Georgia",
+				"North Carolina",
+				"Maine"
+			],
+			"answer": "Maine",
+			"explanation": "Africa's west coast bulges north toward Morocco, and the US coast swings east as you go north. West Quoddy Head, Maine, is about 5,100 km (3,150 mi) from Morocco, closer than any point in Florida, Georgia or the Carolinas.",
+			"tags": [
+				"generated",
+				"geography",
+				"surprising",
+				"trivia",
+				"maps"
+			]
+		},
+		{
+			"id": "gen-general-250",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "Tourists in London point at the famous clock tower at the Palace of Westminster and call it \"Big Ben\". Strictly speaking, what does the name Big Ben refer to?",
+			"choices": [
+				"The clock tower itself",
+				"The great bell inside the tower",
+				"The clock's four dials",
+				"The whole Palace of Westminster"
+			],
+			"answer": "The great bell inside the tower",
+			"explanation": "Big Ben is the nickname of the Great Bell that strikes the hours. The tower was officially renamed Elizabeth Tower in 2012 (before that, simply the Clock Tower).",
+			"tags": [
+				"generated",
+				"naming-trap",
+				"trivia",
+				"history"
+			]
+		},
+		{
+			"id": "gen-general-251",
+			"domain": "general",
+			"type": "input",
+			"difficulty": 3,
+			"prompt": "Spell out the English number words: one, two, three, four, … Which number is the only one whose letters appear in strictly alphabetical order?",
+			"answer": "forty",
+			"accepted": [
+				"forty",
+				"40",
+				"Forty"
+			],
+			"explanation": "F-O-R-T-Y: f < o < r < t < y. Note it is spelled \"forty\", not \"fourty\" — the dropped U is what makes it work.",
+			"tags": [
+				"generated",
+				"wordplay",
+				"language",
+				"numbers"
+			]
+		},
+		{
+			"id": "gen-general-252",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 4,
+			"prompt": "A standard 52-card deck is shuffled thoroughly. What is the probability that the ace of spades and the king of spades end up right next to each other somewhere in the deck (in either order)?",
+			"choices": [
+				"$1/2652$",
+				"$1/52$",
+				"$1/26$",
+				"$1/13$"
+			],
+			"answer": "$1/26$",
+			"explanation": "Count adjacent pairs of positions: there are 51, and the two cards can occupy each pair in 2 orders, out of $52 \\times 51$ equally likely placements of the two cards. That gives $\\frac{2 \\times 51}{52 \\times 51} = \\frac{2}{52} = \\frac{1}{26} \\approx 3.8\\%$ — far more likely than most people guess.",
+			"tags": [
+				"generated",
+				"probability-intuition",
+				"probability",
+				"cards"
+			]
+		},
+		{
+			"id": "gen-general-253",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "At the supermarket you join one of three checkout lines that look identical. Assume each line is equally likely to be the fastest. What is the probability that at least one of the other two lines moves faster than yours?",
+			"choices": [
+				"$1/3$",
+				"$1/2$",
+				"$2/3$",
+				"$3/4$"
+			],
+			"answer": "$2/3$",
+			"explanation": "Yours is the fastest only 1 time in 3, so another line beats you 2 times in 3. That's why \"the other line always moves faster\" feels true — most of the time, it does.",
+			"tags": [
+				"generated",
+				"probability-intuition",
+				"probability",
+				"cognitive-bias",
+				"everyday"
+			]
+		},
+		{
+			"id": "gen-general-254",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 4,
+			"prompt": "You need a yes/no question answered. Option A: one expert who is right 90% of the time. Option B: three advisers who are each independently right 80% of the time, and you go with their majority vote. Which option is more likely to give the right answer?",
+			"choices": [
+				"Option A, the single expert — but only barely",
+				"Option B, the majority vote — clearly better",
+				"Option B, the majority vote — but only barely",
+				"They are exactly equally reliable"
+			],
+			"answer": "Option A, the single expert — but only barely",
+			"explanation": "The majority is right when all three are right ($0.8^3 = 0.512$) or exactly two are ($3 \\times 0.8^2 \\times 0.2 = 0.384$), a total of 0.896 — just under the expert's 0.900. Majorities help, but three voters is not enough to beat a much better individual.",
+			"tags": [
+				"generated",
+				"probability-intuition",
+				"probability",
+				"binomial",
+				"aha"
+			]
+		},
+		{
+			"id": "gen-general-255",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 3,
+			"prompt": "If you could unravel all the DNA in the nucleus of a single human cell and lay it end to end, roughly how long would it be?",
+			"choices": [
+				"About 2 millimetres",
+				"About 20 centimetres",
+				"About 2 metres",
+				"About 2 kilometres"
+			],
+			"answer": "About 2 metres",
+			"explanation": "A diploid human cell holds about 6.4 billion base pairs, each about 0.34 nm long: $6.4\\times10^9 \\times 0.34\\,\\text{nm} \\approx 2.2$ m — packed into a nucleus a few micrometres across.",
+			"tags": [
+				"generated",
+				"estimation",
+				"biology",
+				"scale"
+			]
+		},
+		{
+			"id": "gen-general-256",
+			"domain": "general",
+			"type": "choice",
+			"difficulty": 2,
+			"prompt": "Over the years, a woman in a small town married more than 30 different men from that town. She never divorced, none of the men died, she was never widowed, and she broke no law. How is this possible?",
+			"choices": [
+				"She was the town's wedding officiant, marrying each man to his bride",
+				"All the marriages were annulled, which doesn't count as divorce",
+				"She lived in a country where polygamy is legal",
+				"The men were all the same person using different names"
+			],
+			"answer": "She was the town's wedding officiant, marrying each man to his bride",
+			"explanation": "\"Married\" can mean \"performed the wedding of\". A celebrant, registrar or member of the clergy marries couples all the time without being a spouse.",
+			"tags": [
+				"generated",
+				"lateral",
+				"riddle",
+				"wordplay",
+				"reading-trap"
+			]
+		},
+		{
+			"id": "gen-general-257",
+			"domain": "general",
+			"type": "input",
+			"difficulty": 2,
+			"prompt": "How many of the 50 US states have a coastline on the Pacific Ocean?",
+			"answer": "5",
+			"accepted": [
+				"5",
+				"five"
+			],
+			"explanation": "Washington, Oregon and California are the obvious three — but Alaska and Hawaii also front the Pacific, making five.",
+			"tags": [
+				"generated",
+				"geography",
+				"trivia",
+				"trick"
+			]
+		}
+	]
+}
